@@ -1,0 +1,557 @@
+<title>RetroDS</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,800&family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: the page reads like the handheld itself. Pictures sit in rounded,
+   ringed "screens" lifted from the logo's two stacked DS boxes; headings carry
+   the logo's slanted red underline. One committed look: the app's OLED black. */
+:root {
+  --bg: #000;
+  --surface: #0e0e10;     /* the app's slightly grey header */
+  --line: #232327;
+  --fg: #f3f3f1;
+  --muted: #a1a1a8;
+  --red: #e00d1d;         /* the logo's red, exactly */
+  --red-hi: #ff2b3b;      /* brighter red for rings and edges */
+  --gold: #f2c14e;        /* the app's highlight gold: focus only */
+  --ring: #f3f3f1;
+
+  --display: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --body: "Barlow", "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --step-0: 1.0625rem;
+  --step-1: 1.25rem;
+  --step-2: clamp(1.6rem, 1.2rem + 1.6vw, 2.25rem);
+  --step-3: clamp(2.4rem, 1.4rem + 4vw, 4.6rem);
+  --wrap: 72rem;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  background: var(--bg); color: var(--fg);
+  font: 400 var(--step-0)/1.6 var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--fg); text-decoration-color: var(--red); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+a:hover { color: var(--red-hi); }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
+img { display: block; max-width: 100%; height: auto; }
+
+.wrap {
+  max-width: var(--wrap); margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.eyebrow {
+  font: 600 0.8rem/1.2 var(--body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted);
+}
+h1, h2, h3 { font-family: var(--display); font-style: italic; font-weight: 800; line-height: 0.95; text-wrap: balance; margin: 0; letter-spacing: 0.005em; }
+h2 { font-size: var(--step-3); text-transform: uppercase; }
+h3 { font-size: var(--step-2); text-transform: uppercase; }
+/* the logo's underline bar, slanted with the type */
+.bar { position: relative; padding-bottom: 0.45em; }
+.bar::after {
+  content: ""; position: absolute; left: 0; bottom: 0; height: 0.16em; width: min(100%, 4.2em);
+  background: var(--red); transform: skewX(-12deg); transform-origin: left;
+}
+p { margin: 0; max-width: 62ch; }
+
+/* ---------- top bar ---------- */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.top {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.top .wrap { display: flex; align-items: center; gap: 1.5rem; padding-block: 0.7rem; }
+.top .logo img { height: 34px; width: auto; }
+.top nav { display: flex; gap: 1.25rem; margin-left: auto; font-weight: 600; font-size: 0.95rem; }
+.top nav a { text-decoration: none; color: var(--muted); }
+.top nav a:hover { color: var(--fg); }
+@media (max-width: 640px) { .top nav .hide-sm { display: none; } }
+
+/* ---------- buttons ---------- */
+.btns { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+.btn {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  font: 700 1rem/1 var(--body); text-decoration: none;
+  padding: 0.95rem 1.3rem; border-radius: 12px; border: 2px solid var(--line); color: var(--fg);
+}
+.btn:hover { border-color: var(--fg); color: var(--fg); }
+.btn.primary { background: var(--red); border-color: var(--red); color: #fff; }
+.btn.primary:hover { background: var(--red-hi); border-color: var(--red-hi); }
+.btn small { font: 500 0.78rem/1 var(--mono); opacity: 0.85; }
+.btn svg { width: 1.1em; height: 1.1em; flex: none; }
+
+/* ---------- screens (pictures framed like the logo's DS boxes) ---------- */
+.screen {
+  margin: 0; border: 3px solid var(--ring); border-radius: 18px; overflow: hidden; background: #000;
+  aspect-ratio: 1920 / 2064; max-width: 100%;
+}
+.screen img { width: 100%; height: 100%; object-fit: cover; }
+figure { margin: 0; }
+figcaption { font-size: 0.9rem; color: var(--muted); margin-top: 0.7rem; max-width: 44ch; }
+
+/* ---------- hero ---------- */
+.hero .wrap {
+  display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center; padding-block: clamp(2.5rem, 6vw, 5.5rem) clamp(3rem, 6vw, 5rem);
+}
+.hero-copy { display: grid; gap: 1.5rem; min-width: 0; }
+.hero h1 { font-size: var(--step-3); text-transform: uppercase; }
+.hero h1 em { font-style: inherit; color: var(--red); }
+.hero .lede { font-size: var(--step-1); color: var(--fg); max-width: 40ch; }
+.hero .not { font-weight: 600; color: var(--muted); }
+.hero .screen.sword { aspect-ratio: 600 / 646; }
+.release {
+  display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; justify-self: start;
+  padding: 0.45rem 0.9rem 0.45rem 0.45rem; border: 1px solid var(--line); border-radius: 999px;
+  background: color-mix(in srgb, var(--bg) 70%, transparent);
+  font: 600 0.95rem/1.3 var(--body); color: var(--fg); text-decoration: none;
+}
+.release:hover { border-color: var(--fg); color: var(--fg); }
+.release .arrow { color: var(--red-hi); }
+@media (max-width: 640px) { .release { border-radius: 16px; } .release .arrow { display: none; } }
+.pill-new { font: 600 0.72rem/1 var(--body); letter-spacing: 0.12em; text-transform: uppercase; color: #fff; background: var(--red); padding: 0.45rem 0.7rem; border-radius: 999px; white-space: nowrap; }
+.meta { display: grid; gap: 0.35rem; font: 500 0.82rem/1.4 var(--mono); color: var(--muted); }
+@media (max-width: 820px) {
+  .hero .wrap { grid-template-columns: minmax(0, 1fr); }
+  .hero .hero-art { max-width: 26rem; }
+}
+
+/* ---------- systems strip ---------- */
+.strip { border-block: 1px solid var(--line); background: var(--surface); }
+.strip .wrap { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; padding-block: 1.4rem; }
+.strip div { display: grid; gap: 0.2rem; min-width: 0; }
+.strip b { font: 700 1.05rem/1.2 var(--body); }
+.strip span { font: 400 0.85rem/1.35 var(--mono); color: var(--muted); }
+@media (max-width: 760px) { .strip .wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.3rem; } }
+
+/* ---------- sections ---------- */
+section { padding-block: clamp(4rem, 8vw, 7rem); }
+.head { display: grid; gap: 1.2rem; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+.head p { color: var(--muted); font-size: var(--step-1); }
+
+.why-lead {
+  display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: 2rem clamp(2rem, 5vw, 4rem);
+  align-items: start; margin-top: clamp(3rem, 6vw, 4.5rem);
+  padding: clamp(1.5rem, 4vw, 2.75rem); border: 3px solid var(--ring); border-radius: 22px;
+}
+.why-lead .copy { display: grid; gap: 1rem; min-width: 0; }
+.why-lead h3 { font-size: var(--step-2); }
+.why-lead p { color: var(--muted); }
+.why-lead p b { color: var(--fg); font-weight: 600; }
+.route { margin: 0; padding: 0; list-style: none; display: grid; gap: 1rem; min-width: 0; }
+.route li { display: grid; gap: 0.7rem; padding: 1.1rem 1.2rem; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; min-width: 0; }
+.route .sys-name { font: 600 0.75rem/1.2 var(--body); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.route .file { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.75rem; font: 500 0.9rem/1.4 var(--mono); }
+.route .file span { color: var(--muted); font-weight: 400; }
+.moves { display: grid; gap: 0.9rem; min-width: 0; }
+.phase { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; font: 600 0.95rem/1.3 var(--body); }
+.phase-tag { font: 600 0.72rem/1 var(--body); letter-spacing: 0.12em; text-transform: uppercase; padding: 0.45rem 0.7rem; border-radius: 999px; border: 1px solid var(--fg); color: var(--fg); }
+.phase-tag.soon { background: var(--red); border-color: var(--red); color: #fff; }
+.phase:not(:first-child) { margin-top: 0.6rem; }
+.sync { display: grid; gap: 0.9rem; padding: 1.1rem 1.2rem; border: 2px dashed var(--line); border-radius: 14px; min-width: 0; }
+.sync ol { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 0.6rem; }
+.sync li { counter-increment: s; display: grid; grid-template-columns: 1.6rem minmax(0, 1fr); gap: 0.6rem; color: var(--muted); font-size: 0.95rem; }
+.sync li::before { content: counter(s); font: 800 italic 1.3rem/1.1 var(--display); color: var(--red-hi); }
+.sync .devices { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.sync .devices i { font: 600 0.85rem/1 var(--body); font-style: normal; padding: 0.5rem 0.7rem; border-radius: 999px; border: 1px solid var(--line); }
+.route .to { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.route .to::before { content: "→"; color: var(--red-hi); font-weight: 700; margin-right: 0.1rem; }
+.route .to b, .route .to i { font: 600 0.85rem/1 var(--body); font-style: normal; padding: 0.5rem 0.7rem; border-radius: 999px; border: 1px solid var(--line); }
+.route .to b { background: var(--red); border-color: var(--red); color: #fff; }
+.route .to b span { font-weight: 500; opacity: 0.85; }
+@media (max-width: 860px) { .why-lead { grid-template-columns: minmax(0, 1fr); } }
+.why { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 3.5rem; }
+.why div { display: grid; gap: 0.55rem; align-content: start; min-width: 0; padding-top: 1.1rem; border-top: 2px solid var(--line); }
+.why h3 { font-size: 1.7rem; }
+.why p { color: var(--muted); }
+@media (max-width: 700px) { .why { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- games ---------- */
+.game { display: grid; gap: 2rem; padding-block: clamp(2.5rem, 5vw, 4rem); border-top: 1px solid var(--line); }
+.game:first-of-type { border-top: 0; padding-top: 0; }
+.game-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 0.75rem 2rem; }
+.game-head .tags { font: 500 0.82rem/1.4 var(--mono); color: var(--muted); display: flex; gap: 1rem; flex-wrap: wrap; }
+.game-body { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; }
+.game-body ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.9rem; }
+.game-body li { padding-left: 1.4rem; position: relative; max-width: 52ch; }
+.game-body li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 0.6rem; height: 0.22rem; background: var(--red); transform: skewX(-12deg); }
+.game-body .note { color: var(--muted); font-size: 0.95rem; margin-top: 1.2rem; }
+.game-body .rules { margin-top: 1.2rem; font-weight: 600; }
+.shots { display: grid; grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); gap: 1rem; }
+@media (max-width: 860px) { .game-body { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 520px) { .shots { grid-template-columns: repeat(2, minmax(0, 1fr)); } .shots figure:nth-child(3) { display: none; } }
+
+.other { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem 3.5rem; align-items: center; }
+.other .copy { display: grid; gap: 1.1rem; min-width: 0; }
+.other .copy p { color: var(--muted); }
+.other .shots { --n: 2; }
+@media (max-width: 760px) { .other { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- get started ---------- */
+.surface { background: var(--surface); border-block: 1px solid var(--line); }
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; counter-reset: step; margin: 0; padding: 0; list-style: none; }
+.steps li { display: grid; gap: 0.6rem; align-content: start; min-width: 0; counter-increment: step; }
+.steps li::before {
+  content: counter(step); font: 800 italic 3.2rem/1 var(--display); color: var(--red);
+}
+.steps b { font-size: 1.15rem; }
+.steps p { color: var(--muted); }
+@media (max-width: 820px) { .steps { grid-template-columns: minmax(0, 1fr); } }
+.tree-wrap { margin-top: 3rem; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; align-items: start; }
+.tree {
+  margin: 0; overflow-x: auto; background: var(--bg); border: 1px solid var(--line); border-radius: 14px;
+  padding: 1.2rem 1.3rem; font: 400 0.86rem/1.6 var(--mono); color: var(--fg);
+}
+.tree .c { color: var(--muted); }
+.tree .r { color: var(--red-hi); }
+.sys { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.sys th, .sys td { text-align: left; padding: 0.7rem 0.6rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+.sys th { font: 600 0.75rem/1.2 var(--body); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.sys code { font: 400 0.84rem/1.4 var(--mono); }
+.table-scroll { overflow-x: auto; }
+.tree-wrap > * { min-width: 0; }
+code { font-family: var(--mono); font-size: 0.88em; }
+@media (max-width: 820px) { .tree-wrap { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- how ---------- */
+.how { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 3.5rem; }
+.how div { display: grid; gap: 0.5rem; align-content: start; min-width: 0; }
+.how b { font-size: 1.15rem; }
+.how p { color: var(--muted); }
+@media (max-width: 700px) { .how { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- footer ---------- */
+footer { border-top: 1px solid var(--line); }
+footer .wrap { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2rem 3rem; padding-block: 3rem 4rem; }
+footer img { height: 46px; width: auto; }
+footer .cols { display: grid; gap: 1rem; color: var(--muted); font-size: 0.92rem; }
+footer .links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; font-weight: 600; font-size: 1rem; }
+@media (max-width: 640px) { footer .wrap { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- hero background video (bleeds in under the copy) ---------- */
+.hero { position: relative; isolation: isolate; overflow: hidden; }
+.hero-bg {
+  position: absolute; top: 0; bottom: 0; right: 0; z-index: -1;
+  width: min(66%, 1150px);
+  /* fade into the page above and below */
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 12%, #000 84%, transparent 100%);
+          mask-image: linear-gradient(180deg, transparent 0, #000 12%, #000 84%, transparent 100%);
+}
+.hero-bg video {
+  display: block; width: 100%; height: 100%;
+  object-fit: cover; object-position: 6% 48%;
+  /* fade in from the left, under the text */
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 42%);
+          mask-image: linear-gradient(90deg, transparent 0, #000 42%);
+}
+.hero h1, .hero .lede { text-shadow: 0 2px 24px rgba(0, 0, 0, 0.6); }
+@media (max-width: 820px) {
+  .hero .wrap { padding-top: 0; }
+  .hero-bg {
+    position: relative; z-index: 0; width: 100%; height: auto; aspect-ratio: 4 / 3;
+    margin-bottom: -3%;
+    -webkit-mask-image: linear-gradient(180deg, #000 0, #000 70%, transparent 100%);
+            mask-image: linear-gradient(180deg, #000 0, #000 70%, transparent 100%);
+  }
+  .hero-bg video { -webkit-mask-image: none; mask-image: none; }
+  .hero .wrap { position: relative; z-index: 1; }
+  }
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="RetroDS home"><img src="media/retrods-logo-dark.png" alt="RetroDS" width="85" height="34"></a>
+    <nav aria-label="Sections">
+      <a href="#games">Games</a>
+      <a class="hide-sm" href="#how">How it works</a>
+      <a href="#get">Get it</a>
+      <a class="hide-sm" href="https://github.com/iosue-iulianus/retro-ds">GitHub</a>
+      <a class="hide-sm" href="https://www.instagram.com/r.etrods" rel="me">Instagram</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="hero-bg" aria-hidden="true">
+      <video autoplay muted loop playsinline preload="auto" poster="media/hero-bg-poster.webp">
+        <source src="media/hero-bg.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="wrap">
+      <div class="hero-copy">
+        <a class="release" href="#g-smw"><span class="pill-new">New in 1.1</span> Super Mario World is now supported <span class="arrow" aria-hidden="true">→</span></a>
+        <span class="eyebrow">Super Nintendo &amp; PlayStation · dual-screen Android</span>
+        <h1>Maps, menus &amp; items on a live <em>second screen</em>.</h1>
+        <p class="lede">The original game runs on one screen. The second shows live maps, menus, and items drawn straight from the game's own art.</p>
+        <p class="not">Not a Nintendo DS emulator.</p>
+        <div class="btns">
+          <a class="btn primary" href="https://github.com/iosue-iulianus/retro-ds/releases/latest">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
+            Download for Android <small>v1.1</small>
+          </a>
+          <a class="btn" href="https://github.com/iosue-iulianus/retro-ds">
+            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+            Source on GitHub
+          </a>
+        </div>
+        <div class="meta"><span>Free · GPLv3</span><span>Built on the Retroid Pocket Duo</span><span>Works on the AYN Thor or any other dual-screen Android device</span></div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="strip" aria-label="At a glance">
+    <div class="wrap">
+      <div><b>Super Nintendo</b><span>bsnes · .sfc .smc .zip</span></div>
+      <div><b>PlayStation</b><span>SwanStation · .cue + .bin</span></div>
+      <div><b>Your own games</b><span>no ROMs, BIOS or art included</span></div>
+      <div><b>Standard save files</b><span>works on SNES, PSX, MiSTer, or PC</span></div>
+    </div>
+  </div>
+
+
+  <section aria-labelledby="why-h">
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow">Why RetroDS</span>
+        <h2 id="why-h" class="bar">The real game, not a port</h2>
+        <p>RetroDS doesn't rebuild, rewrite or recompile your games for Android. It runs the original cartridge or disc in bsnes and SwanStation, two long-established, well-tested emulators, and draws the second screen alongside it.</p>
+      </div>
+      <div class="why">
+        <div><h3>The original game, unmodified</h3><p>Your own SNES cartridge or PS1 disc runs in bsnes or SwanStation, the same as it would anywhere else. No source port, no recompilation, no patched ROM. Save states, cheats and RetroAchievements (casual mode) work as they always have.</p></div>
+        <div><h3>Drawn live every frame</h3><p>RetroDS reads the running game and draws the second screen after every frame, so maps and menus keep up with you at your screen's refresh rate.</p></div>
+        <div><h3>Uses the game's own art</h3><p>Every second screen is built from the game's own tiles, sprites, and menus, only laid out for touch. Nothing gets redrawn from scratch or tacked on.</p></div>
+        <div><h3>One app for your library</h3><p>All your SNES and PS1 games sit in one list. Supported games get their custom second screen; everything else plays with its logo on the other screen.</p></div>
+      </div>
+      <div class="why-lead">
+        <div class="copy">
+          <span class="eyebrow">Standard save files</span>
+          <h3>Move your saves to real hardware</h3>
+          <p>RetroDS doesn't use custom save formats. A Super Nintendo save is standard cartridge SRAM, <b>byte for byte</b>. A PlayStation save is a <b>raw 128 KB memory card image</b>: the same bytes an SD memory card like the MemCard PRO keeps as <code>.mcd</code>.</p>
+          <p>Play Super Metroid on the bus, copy the save to a flash cart, and finish it on your SNES and CRT at home. Or open it in RetroArch, on a MiSTer, or on PC. Going the other way works too: drop a save from your cartridge or another emulator next to the game and RetroDS will load it.</p>
+        </div>
+        <div class="moves">
+        <div class="phase"><span class="phase-tag">Today</span><span>Copy the file across yourself</span></div>
+        <ol class="route" aria-label="Where your saves can go today">
+          <li>
+            <span class="sys-name">Super Nintendo</span>
+            <div class="file">ROMs/snes/Super Metroid.srm <span>battery SRAM</span></div>
+            <div class="to"><b>Your SNES <span>via FXPak or EverDrive</span></b><i>RetroArch</i><i>MiSTer</i><i>Snes9x</i></div>
+          </li>
+          <li>
+            <span class="sys-name">PlayStation</span>
+            <div class="file">ROMs/psx/Symphony of the Night.srm <span>raw card image · rename to .mcd</span></div>
+            <div class="to"><b>Your PSX <span>via MemCard PRO</span></b><i>RetroArch</i><i>MiSTer</i><i>DuckStation</i></div>
+          </li>
+        </ol>
+        <div class="phase"><span class="phase-tag soon">Coming soon</span><span>Plug in the SD card</span></div>
+        <div class="sync">
+          <ol>
+            <li>Plug in the SD card from your EverDrive, FXPak, MemCard PRO or PSxMemCard.</li>
+            <li>RetroDS recognises the device and backs up every save on the card first.</li>
+            <li>Pick a direction: send your RetroDS saves to the card, or bring the card's saves into RetroDS.</li>
+          </ol>
+          <div class="devices"><i>EverDrive</i><i>FXPak</i><i>MemCard PRO</i><i>PSxMemCard</i></div>
+        </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="games" class="surface" aria-labelledby="games-h">
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow">Supported games</span>
+        <h2 id="games-h" class="bar">Four games so far</h2>
+        <p>Every supported game has a custom second screen built around how that game stores its data. Everything it shows, and anywhere it writes back to memory, is documented on its rules page.</p>
+      </div>
+
+      <article class="game" aria-labelledby="g-alttp">
+        <div class="game-head">
+          <h3 id="g-alttp">The Legend of Zelda: A Link to the Past</h3>
+          <div class="tags"><span>Super Nintendo</span><span>USA</span></div>
+        </div>
+        <div class="game-body">
+          <div>
+            <ul>
+              <li>World map fills in as you explore, with the game's own clouds over undiscovered areas. Pinch or tap to zoom.</li>
+              <li>Press X to pull up the item menu over the map, then tap an item to assign it to Y.</li>
+              <li>Drop custom map pins to remember secrets for later.</li>
+              <li>Full dungeon maps, floor by floor.</li>
+            </ul>
+            <p class="rules"><a href="https://github.com/iosue-iulianus/retro-ds/blob/retrods/docs/games/a-link-to-the-past.md">Read the rules page</a></p>
+          </div>
+          <div class="shots" style="--n:3">
+            <figure><div class="screen"><img src="media/alttp-world-map.webp" loading="lazy" width="1920" height="2064" alt="The Light World map built from what Link has seen, clouds over the rest, markers on it"></div></figure>
+            <figure><div class="screen"><img src="media/alttp-items.webp" loading="lazy" width="1920" height="2064" alt="The items screen over the map, in the Ice Palace"></div></figure>
+            <figure><div class="screen"><img src="media/alttp-dungeon-map.webp" loading="lazy" width="1920" height="2064" alt="A dungeon's map on the top screen"></div></figure>
+          </div>
+        </div>
+      </article>
+
+      <article class="game" aria-labelledby="g-sm">
+        <div class="game-head">
+          <h3 id="g-sm">Super Metroid</h3>
+          <div class="tags"><span>Super Nintendo</span><span>USA · Japan</span></div>
+        </div>
+        <div class="game-body">
+          <div>
+            <ul>
+              <li>Live area map drawn straight from the pause screen, updating every room as you go. Drag and fling to scroll.</li>
+              <li>Tap SAMUS to open the equipment page and toggle beams, suits, or gear without pausing.</li>
+            </ul>
+            <p class="rules"><a href="https://github.com/iosue-iulianus/retro-ds/blob/retrods/docs/games/super-metroid.md">Read the rules page</a></p>
+          </div>
+          <div class="shots">
+            <figure><div class="screen"><img src="media/super-metroid-map.webp" loading="lazy" width="1920" height="2064" alt="Brinstar's map on the top screen, Samus in a corridor below"></div></figure>
+            <figure><div class="screen"><img src="media/super-metroid-samus.webp" loading="lazy" width="1920" height="2064" alt="The SAMUS equipment page on the top screen"></div></figure>
+          </div>
+        </div>
+      </article>
+
+      <article class="game" aria-labelledby="g-sotn">
+        <div class="game-head">
+          <h3 id="g-sotn">Castlevania: Symphony of the Night</h3>
+          <div class="tags"><span>PlayStation</span><span>USA · SLUS-00067</span></div>
+        </div>
+        <div class="game-body">
+          <div>
+            <ul>
+              <li>Live castle map straight from the game's map screen, with explored room count and completion %.</li>
+              <li>Hit Start or swipe to move the pause menu to the second screen, widened to fit.</li>
+              <li>Menu windows automatically match the colour set in the game's System menu.</li>
+            </ul>
+            <p class="note">Rewind and fast forward are disabled here since the game uses L2 and R2.</p>
+            <p class="rules"><a href="https://github.com/iosue-iulianus/retro-ds/blob/retrods/docs/games/symphony-of-the-night.md">Read the rules page</a></p>
+          </div>
+          <div class="shots">
+            <figure><div class="screen"><img src="media/sotn-map.webp" loading="lazy" width="1920" height="2064" alt="The castle map in the status screen's window on top; Alucard in a save room below"></div></figure>
+            <figure><div class="screen"><img src="media/sotn-menu.webp" loading="lazy" width="1920" height="2064" alt="The game's own menu on the top screen, widened; the logo on the bottom screen"></div></figure>
+          </div>
+        </div>
+      </article>
+
+      <article class="game" aria-labelledby="g-smw">
+        <div class="game-head">
+          <h3 id="g-smw">Super Mario World</h3>
+          <div class="tags"><span class="pill-new">New in 1.1</span><span>Super Nintendo</span><span>USA</span></div>
+        </div>
+        <div class="game-body">
+          <div>
+            <ul>
+              <li>On the overworld, tracks every level you've entered and the exits you've found: a star for normal goals, a key for secret exits.</li>
+              <li>Inside levels, shows a progress strip from start to goal with Mario and the midway gate, Dragon Coins collected on this run, and the run meter.</li>
+              <li>Only lists levels you've actually entered, so it never spoils anything ahead of the game's own map.</li>
+              <li>Built straight from the game's status bar fonts, frames, and overworld tiles. Read-only, so nothing on the second screen writes back to the game.</li>
+            </ul>
+            <p class="rules"><a href="https://github.com/iosue-iulianus/retro-ds/blob/retrods/docs/games/super-mario-world.md">Read the rules page</a></p>
+          </div>
+          <div class="shots">
+            <figure><div class="screen"><img src="media/smw-world.webp" loading="lazy" width="1920" height="2064" alt="Super Mario World: the Forest of Illusion's levels with their exits on the top screen, Mario on the overworld below"></div></figure>
+            <figure><div class="screen"><img src="media/smw-level.webp" loading="lazy" width="1920" height="2064" alt="Super Mario World: Dragon Coins, progress strip from start to goal, and status bar on the top screen; Mario in Forest of Illusion 3 below"></div></figure>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="other-h">
+    <div class="wrap other">
+      <div class="copy">
+        <span class="eyebrow">Beyond supported games</span>
+        <h2 id="other-h" class="bar">Your whole library</h2>
+        <p>Any other SNES or PlayStation game plays on one screen with its logo on the other. The launcher keeps your last-played game up top so you can jump right back in.</p>
+        <p>Tap the game screen or press HOME for the menu: save states with undo, screen layout and scaling, shaders, and global or per-game controls.</p>
+      </div>
+      <div class="shots">
+        <figure><div class="screen"><img src="media/game-list.webp" loading="lazy" width="1920" height="2064" alt="RetroDS's game list: the last game's picture on the top screen, the games' logos on the bottom"></div></figure>
+        <figure><div class="screen"><img src="media/pause-menu.webp" loading="lazy" width="1920" height="2064" alt="RetroDS's menu: Resume, Restart Game, Save State, Load State, Undo, Close RetroDS"></div></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="get" class="surface" aria-labelledby="get-h">
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow">Get started</span>
+        <h2 id="get-h" class="bar">Getting set up</h2>
+      </div>
+      <ol class="steps">
+        <li><b>Install the APK</b><p>Grab <code>retrods-v1.1.0-android.apk</code> from the latest GitHub release and install it on your handheld. Grant All files access so saves live in shared storage.</p></li>
+        <li><b>Copy over your games</b><p>Drop your games into <code>ROMs/snes</code> and <code>ROMs/psx</code>. PlayStation games also need your own BIOS in <code>RetroDS/bios</code>.</p></li>
+        <li><b>Launch and play</b><p>RetroDS checks for updates once a day and can install them in-app without touching your games, saves, or save states.</p></li>
+      </ol>
+      <div class="tree-wrap">
+<pre class="tree" aria-label="Folder layout on the handheld"><span class="c">/storage/emulated/0/</span>
+├── <span class="r">ROMs/</span>
+│   ├── snes/     <span class="c">Super Nintendo games (+ .srm saves)</span>
+│   └── psx/      <span class="c">.cue + .bin discs (+ memory cards)</span>
+└── <span class="r">RetroDS/</span>
+    ├── bios/     <span class="c">scph5501.bin, never included</span>
+    ├── states/   <span class="c">save states, per-game settings</span>
+    ├── logos/    <span class="c">your own logos (optional)</span>
+    └── cheats/</pre>
+        <div class="table-scroll">
+          <table class="sys">
+            <thead><tr><th>System</th><th>Emulator</th><th>Games</th><th>BIOS</th></tr></thead>
+            <tbody>
+              <tr><td>Super Nintendo</td><td>bsnes</td><td><code>.sfc .smc .swc .fig .zip</code></td><td>not needed</td></tr>
+              <tr><td>PlayStation</td><td>SwanStation</td><td><code>.cue</code> + <code>.bin</code></td><td>your own, <code>scph5501.bin</code> for US games</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" aria-labelledby="how-h">
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow">Under the hood</span>
+        <h2 id="how-h" class="bar">How it actually works</h2>
+      </div>
+      <div class="how">
+        <div><b>Built on libretro cores</b><p>RetroDS runs lightly patched bsnes and SwanStation cores so it can read live RAM and VRAM. After every frame, it renders the second screen from the game's own tiles and data.</p></div>
+        <div><b>No bundled game assets</b><p>RetroDS doesn't ship any copyrighted art. Everything drawn on the second screen comes from your own copy of the game.</p></div>
+        <div><b>Minimal, documented memory writes</b><p>When a tap changes game state, like equipping an item, RetroDS writes the exact same values the game's own menu would, gated to the addresses listed on its rules page. Symphony of the Night and Super Mario World are read-only.</p></div>
+        <div><b>Verified against the original</b><p>Each second screen is spec'd out in its rules page before any code is written, then checked pixel-for-pixel against the game's real screens.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="media/retrods-logo-dark.png" alt="RetroDS" width="114" height="46">
+    <div class="cols">
+      <div class="links">
+        <a href="https://github.com/iosue-iulianus/retro-ds/releases/latest">Download</a>
+        <a href="https://github.com/iosue-iulianus/retro-ds">Source</a>
+        <a href="https://github.com/iosue-iulianus/retro-ds/issues">Report a bug</a>
+        <a href="https://github.com/iosue-iulianus/retro-ds/blob/retrods/README.md#credits">Credits</a>
+        <a href="https://www.instagram.com/r.etrods" rel="me">Instagram @r.etrods</a>
+      </div>
+      <p>RetroDS grew from <a href="https://github.com/kyannon/gba-ds">GBA DS</a> by kyannon, and runs bsnes and SwanStation through libretro. GPLv3.</p>
+      <p>An independent fan project, not affiliated with, endorsed by or sponsored by Nintendo, Sony Interactive Entertainment, Konami, Retroid or the GBA DS project. All trademarks belong to their owners. RetroDS includes no games, BIOS files or game graphics; the pictures on this page are of RetroDS running the owner's own copies.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Respect reduced motion: hold the hero on its poster instead of looping.
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const v = document.querySelector('.hero-bg video');
+    if (v) { v.removeAttribute('autoplay'); v.pause(); }
+  }
+</script>
