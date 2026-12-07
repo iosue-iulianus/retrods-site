@@ -42,7 +42,7 @@
 }
 * { box-sizing: border-box; }
 body { margin: 0; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 4.5rem); } /* jump links land below the sticky header */
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body {
   background: var(--bg); color: var(--fg);
@@ -302,7 +302,7 @@ footer .links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; font-weight:
     </div>
     <div class="wrap">
       <div class="hero-copy">
-        <a class="release" href="#g-smw"><span class="pill-new">New in 1.1</span> Super Mario World is now supported <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="release" href="#g-yi"><span class="pill-new">New in 1.2</span> Super Mario World 2: Yoshi's Island is now supported <span class="arrow" aria-hidden="true">→</span></a>
         <span class="eyebrow">Super Nintendo &amp; PlayStation · dual-screen Android</span>
         <h1>Maps, menus &amp; items on a live <em>second screen</em>.</h1>
         <p class="lede">The original game runs on one screen. The second shows live maps, menus, and items drawn straight from the game's own art.</p>
@@ -310,7 +310,7 @@ footer .links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; font-weight:
         <div class="btns">
           <a class="btn primary" href="https://github.com/iosue-iulianus/retro-ds/releases/latest">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
-            Download for Android <small>v1.1</small>
+            Download for Android <small>v1.2</small>
           </a>
           <a class="btn" href="https://github.com/iosue-iulianus/retro-ds">
             <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
@@ -385,7 +385,7 @@ footer .links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; font-weight:
     <div class="wrap">
       <div class="head">
         <span class="eyebrow">Supported games</span>
-        <h2 id="games-h" class="bar">Four games so far</h2>
+        <h2 id="games-h" class="bar">Five games so far</h2>
         <p>Every supported game has a custom second screen built around how that game stores its data. Everything it shows, and anywhere it writes back to memory, is documented on its rules page.</p>
       </div>
 
@@ -457,7 +457,7 @@ footer .links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; font-weight:
       <article class="game" aria-labelledby="g-smw">
         <div class="game-head">
           <h3 id="g-smw">Super Mario World</h3>
-          <div class="tags"><span class="pill-new">New in 1.1</span><span>Super Nintendo</span><span>USA</span></div>
+          <div class="tags"><span>Super Nintendo</span><span>USA</span></div>
         </div>
         <div class="game-body">
           <div>
@@ -475,6 +475,30 @@ footer .links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; font-weight:
           </div>
         </div>
       </article>
+      <article class="game" aria-labelledby="g-yi">
+        <div class="game-head">
+          <h3 id="g-yi">Super Mario World 2: Yoshi's Island</h3>
+          <div class="tags"><span class="pill-new">New in 1.2</span><span>Super Nintendo</span><span>USA (1.0 and Rev 1)</span></div>
+        </div>
+        <div class="game-body">
+          <div>
+            <ul>
+              <li>On the world map, the level panel moves to the second screen. Tap a level to move the cursor there while the map scrolls, tap a world tab to switch worlds, or hit START to jump straight in.</li>
+              <li>Each level shows the run that set your high score (stars, red coins, and flowers), alongside your 100-point progress, lives, and all 27 items.</li>
+              <li>Inside levels, the pause screen's tally stays live with your stars, red coins, flowers, eggs, and star countdown.</li>
+              <li>Tap any item to use it, even mid-level: the game pauses, picks it, and uses it for you. While paused, all your items show above the tally.</li>
+              <li>Level wipes, door stars, boss wipes, and the Toadies carrying Baby Mario off all carry across both screens.</li>
+              <li>Built straight from the game's own panels, chalk letters, and pause screen, over a chalkboard or black background. Taps press the game's normal buttons, so nothing is written to memory.</li>
+            </ul>
+            <p class="note">Optional toggles on the pause menu's This game tab mute Baby Mario's infamous crying or the countdown beeps, using the built-in cheat system (like a Game Genie), without touching your ROM or save.</p>
+            <p class="rules"><a href="https://github.com/iosue-iulianus/retro-ds/blob/retrods/docs/games/yoshis-island.md">Read the rules page</a></p>
+          </div>
+          <div class="shots">
+            <figure><div class="screen"><img src="media/yi-map.webp" loading="lazy" width="1920" height="2064" alt="Yoshi's Island: World 1's level panel with 1-8 chosen, the best run's stars, red coins and flowers, the 100-point progress, lives and items on the chalkboard on the top screen; the island map below, the YOSHI'S ISLAND logo where the panel was"></div></figure>
+            <figure><div class="screen"><img src="media/yi-level.webp" loading="lazy" width="1920" height="2064" alt="Yoshi's Island: the pause screen's tally live, with the lives, eggs, coins, star countdown and items on the top screen; Yoshi and Baby Mario in a forest level below"></div></figure>
+          </div>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -483,12 +507,13 @@ footer .links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; font-weight:
       <div class="copy">
         <span class="eyebrow">Beyond supported games</span>
         <h2 id="other-h" class="bar">Your whole library</h2>
-        <p>Any other SNES or PlayStation game plays on one screen with its logo on the other. The launcher keeps your last-played game up top so you can jump right back in.</p>
-        <p>Tap the game screen or press HOME for the menu: save states with undo, screen layout and scaling, shaders, and global or per-game controls.</p>
+        <p>Any other SNES or PlayStation game plays on one screen with its logo on the other, and so do other regional releases of the games above. The launcher keeps your last-played game up top so you can jump right back in.</p>
+        <p>Tap the game screen, or press Back or L3, for the menu: save states with undo, screen layout and scaling, shaders, and global or per-game controls.</p>
+        <p>Optional SteamGridDB art: turn it on in Settings > App Appearance with your own free API key, and the launcher's top screen shows each game's hero art and logo.</p>
       </div>
       <div class="shots">
-        <figure><div class="screen"><img src="media/game-list.webp" loading="lazy" width="1920" height="2064" alt="RetroDS's game list: the last game's picture on the top screen, the games' logos on the bottom"></div></figure>
-        <figure><div class="screen"><img src="media/pause-menu.webp" loading="lazy" width="1920" height="2064" alt="RetroDS's menu: Resume, Restart Game, Save State, Load State, Undo, Close RetroDS"></div></figure>
+        <figure><div class="screen"><img src="media/game-list.webp" loading="lazy" width="1920" height="2064" alt="RetroDS's game list in the grid view: A Link to the Past's SteamGridDB art and logo on the top screen with the Play, Quit and Art hints; the games as art tiles below, the dock with Help and Settings"></div></figure>
+        <figure><div class="screen"><img src="media/pause-menu.webp" loading="lazy" width="1920" height="2064" alt="RetroDS's menu on the game screen: the save slot's picture with Save, Load and Undo load, then Resume, Restart game, Cheats, Take screenshot, Save clip, Achievements, Close game and Close RetroDS; Yoshi's Island paused on the other screen"></div></figure>
       </div>
     </div>
   </section>
@@ -500,9 +525,9 @@ footer .links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; font-weight:
         <h2 id="get-h" class="bar">Getting set up</h2>
       </div>
       <ol class="steps">
-        <li><b>Install the APK</b><p>Grab <code>retrods-v1.1.0-android.apk</code> from the latest GitHub release and install it on your handheld. Grant All files access so saves live in shared storage.</p></li>
+        <li><b>Install the APK</b><p>Grab <code>retrods-v1.2.0-android.apk</code> from the latest GitHub release and install it on your handheld. Grant All files access so saves live in shared storage.</p></li>
         <li><b>Copy over your games</b><p>Drop your games into <code>ROMs/snes</code> and <code>ROMs/psx</code>. PlayStation games also need your own BIOS in <code>RetroDS/bios</code>.</p></li>
-        <li><b>Launch and play</b><p>RetroDS checks for updates once a day and can install them in-app without touching your games, saves, or save states.</p></li>
+        <li><b>Launch and play</b><p>RetroDS checks for updates each time the game list opens and can install them in-app without touching your games, saves, or save states.</p></li>
       </ol>
       <div class="tree-wrap">
 <pre class="tree" aria-label="Folder layout on the handheld"><span class="c">/storage/emulated/0/</span>
@@ -536,7 +561,7 @@ footer .links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; font-weight:
       <div class="how">
         <div><b>Built on libretro cores</b><p>RetroDS runs lightly patched bsnes and SwanStation cores so it can read live RAM and VRAM. After every frame, it renders the second screen from the game's own tiles and data.</p></div>
         <div><b>No bundled game assets</b><p>RetroDS doesn't ship any copyrighted art. Everything drawn on the second screen comes from your own copy of the game.</p></div>
-        <div><b>Minimal, documented memory writes</b><p>When a tap changes game state, like equipping an item, RetroDS writes the exact same values the game's own menu would, gated to the addresses listed on its rules page. Symphony of the Night and Super Mario World are read-only.</p></div>
+        <div><b>Minimal, documented memory writes</b><p>When a tap changes game state, like equipping an item, RetroDS writes the exact same values the game's own menu would, gated to the addresses listed on its rules page. Symphony of the Night, Super Mario World and Yoshi's Island are read-only.</p></div>
         <div><b>Verified against the original</b><p>Each second screen is spec'd out in its rules page before any code is written, then checked pixel-for-pixel against the game's real screens.</p></div>
       </div>
     </div>
