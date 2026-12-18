@@ -230,6 +230,22 @@ code { font-family: var(--mono); font-size: 0.88em; }
 .how p { color: var(--muted); }
 @media (max-width: 700px) { .how { grid-template-columns: minmax(0, 1fr); } }
 
+/* ---------- 2.0: the reel and what's new ---------- */
+.screen.tall { aspect-ratio: 1920 / 2160; }
+.v2 .reel { display: grid; gap: 1rem; margin-bottom: clamp(2.5rem, 6vw, 4rem); }
+.v2 .reel video { display: block; width: 100%; height: auto; border: 3px solid var(--ring); border-radius: 18px; background: #000; }
+.v2 .reel video.r45 { max-width: 34rem; margin-inline: auto; aspect-ratio: 1080 / 1350; }
+.v2 .reel video.r169 { aspect-ratio: 16 / 9; }
+.v2 .reel .note { font-size: 0.92rem; color: var(--muted); }
+.news { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem 2.5rem; margin: 0; padding: 0; list-style: none; }
+.news li { display: grid; gap: 0.45rem; align-content: start; min-width: 0; padding-top: 1rem; border-top: 2px solid var(--line); }
+.news b { font-size: 1.12rem; }
+.news p { color: var(--muted); }
+.news .more { border-top-color: var(--red); }
+.news .more b { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.6rem; }
+@media (max-width: 900px) { .news { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .news { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; } }
+
 /* ---------- footer ---------- */
 footer { border-top: 1px solid var(--line); }
 footer .wrap { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2rem 3rem; padding-block: 3rem 4rem; }
@@ -275,6 +291,7 @@ footer .links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; font-weight:
       <a href="#games">Games</a>
       <a class="hide-sm" href="#how">How it works</a>
       <a href="#get">Get it</a>
+      <a href="press/">Press</a>
       <a class="hide-sm" href="https://github.com/iosue-iulianus/retro-ds">GitHub</a>
       <a class="hide-sm" href="https://discord.gg/nRtEGnj6js">Discord</a>
       <a class="hide-sm" href="https://www.instagram.com/r.etrods" rel="me">Instagram</a>
@@ -291,7 +308,7 @@ footer .links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; font-weight:
     </div>
     <div class="wrap">
       <div class="hero-copy">
-        <a class="release" href="#g-yi"><span class="pill-new">New in 1.2</span> Super Mario World 2: Yoshi's Island is now supported <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="release" href="#new"><span class="pill-new">New in 2.0</span> Final Fantasy VI is now supported <span class="arrow" aria-hidden="true">→</span></a>
         <span class="eyebrow">Super Nintendo &amp; PlayStation · dual-screen Android</span>
         <h1>Maps, menus &amp; items on a live <em>second screen</em>.</h1>
         <p class="lede">The original game runs on one screen. The second shows live maps, menus, and items drawn straight from the game's own art.</p>
@@ -299,7 +316,7 @@ footer .links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; font-weight:
         <div class="btns">
           <a class="btn primary" href="https://github.com/iosue-iulianus/retro-ds/releases/latest">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
-            Download for Android <small>v1.2</small>
+            Download for Android <small>v2.0</small>
           </a>
           <a class="btn" href="https://github.com/iosue-iulianus/retro-ds">
             <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
@@ -315,11 +332,33 @@ footer .links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; font-weight:
   <div class="strip" aria-label="At a glance">
     <div class="wrap">
       <div><b>Super Nintendo</b><span>bsnes · .sfc .smc .zip</span></div>
-      <div><b>PlayStation</b><span>SwanStation · .cue + .bin</span></div>
+      <div><b>PlayStation</b><span>SwanStation · .cue .chd .pbp</span></div>
       <div><b>Your own games</b><span>no ROMs, BIOS or art included</span></div>
       <div><b>Standard save files</b><span>works on SNES, PSX, MiSTer, or PC</span></div>
     </div>
   </div>
+
+  <section id="new" class="v2" aria-labelledby="new-h">
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow">New in 2.0</span>
+        <h2 id="new-h" class="bar">RetroDS 2.0</h2>
+      </div>
+      <div class="reel">
+        <video id="reel20" class="r45" controls playsinline preload="metadata" poster="media/press/retrods-2.0-reel-4x5-poster.webp" src="media/press/retrods-2.0-reel-4x5.mp4"></video>
+        <p class="note">The RetroDS 2.0 reel, with sound.</p>
+      </div>
+      <ul class="news">
+        <li><b>Final Fantasy VI</b><p>Touch battle menus in the game's original windows, your party screen while you walk, and the title screen sky and opening march across both screens.</p></li>
+        <li><b>Run-ahead</b><p>Less input delay: the game screen shows 1 or 2 frames sooner. On by default at 2 frames, and it steps itself down if a game can't keep full speed.</p></li>
+        <li><b>RetroAchievements, redesigned</b><p>Three banner styles, six positions, list or grid view, subsets, and unlock sounds.</p></li>
+        <li><b>A refreshed app</b><p>First-time setup, Look and Feel with live previews, a launch animation in your theme color, and subtle menu haptics.</p></li>
+        <li><b>Discs and frontends</b><p>PlayStation <code>.chd</code> and <code>.pbp</code> discs, with save states and memory cards carried over from <code>.cue</code>. Launch games from Cocoon FE and ES-DE.</p></li>
+        <li><b>Smoother</b><p>A 60 fps game list with art on, no audio crackle when a game runs slightly under speed, and even frame pacing at 120 Hz.</p></li>
+        <li class="more"><b>One more thing: NFL 2K5 <span class="pill-new">Beta</span></b><p>It plays in RetroDX, a separate app RetroDS installs and sets up for you. Bring your own disc image. <a href="#g-nfl">More below</a>.</p></li>
+      </ul>
+    </div>
+  </section>
 
 
   <section aria-labelledby="why-h">
@@ -374,9 +413,33 @@ footer .links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; font-weight:
     <div class="wrap">
       <div class="head">
         <span class="eyebrow">Supported games</span>
-        <h2 id="games-h" class="bar">Five games so far</h2>
-        <p>Every supported game has a custom second screen built around how that game stores its data. Everything it shows, and anywhere it writes back to memory, is documented on its rules page.</p>
+        <h2 id="games-h" class="bar">Six games so far</h2>
+        <p>Every supported game has a custom second screen built around how that game stores its data. Everything it shows, and anywhere it writes back to memory, is documented on its rules page. NFL 2K5 joins them in beta, playing in RetroDX.</p>
       </div>
+
+      <article class="game" aria-labelledby="g-ff6">
+        <div class="game-head">
+          <h3 id="g-ff6">Final Fantasy VI</h3>
+          <div class="tags"><span class="pill-new">New in 2.0</span><span>Super Nintendo</span><span>USA (Final Fantasy III, 1.0 and Rev 1)</span></div>
+        </div>
+        <div class="game-body">
+          <div>
+            <ul>
+              <li>In battle, the fight stays on one screen while the menu moves to the touch screen: commands, sub-menus, Blitz, SwdTech, and target selection, all drawn with the game's original windows, font, portraits, and hand cursor.</li>
+              <li>Tapping moves the game's own cursor and presses A, so sound effects, targeting rules, and D-pad controls all behave normally.</li>
+              <li>Outside battle, the second screen shows your party (portraits, HP, MP, Time, Steps, Gp) while you walk, and hosts the game's menus and shops.</li>
+              <li>The title screen sky and the opening march span both screens. The original artwork is 760 lines tall even though the SNES only shows 224 at a time; RetroDS renders the rest.</li>
+            </ul>
+            <p class="note">RetroAchievements need the Rev 1 cartridge: the RetroAchievements set doesn't support 1.0. Japanese Final Fantasy VI isn't supported yet.</p>
+            <p class="rules"><a href="https://github.com/iosue-iulianus/retro-ds/blob/retrods/docs/games/final-fantasy-vi.md">Read the rules page</a></p>
+          </div>
+          <div class="shots" style="--n:3">
+            <figure><div class="screen tall"><img src="media/ff6-battle.webp" loading="lazy" width="1280" height="1440" alt="Final Fantasy VI: a battle on the top screen, the party list below it; the touch battle menu with Fight, Morph, Magic and Item on the bottom screen"></div></figure>
+            <figure><div class="screen tall"><img src="media/ff6-title.webp" loading="lazy" width="1280" height="1440" alt="Final Fantasy VI's title: the logo and lightning on the top screen, the clouds and Narshe's cliffs carried on below"></div></figure>
+            <figure><div class="screen tall"><img src="media/ff6-walk.webp" loading="lazy" width="1280" height="1440" alt="Final Fantasy VI: walking on the top screen; the party's portraits, HP, MP, Time, Steps and Gp on the bottom screen"></div></figure>
+          </div>
+        </div>
+      </article>
 
       <article class="game" aria-labelledby="g-alttp">
         <div class="game-head">
@@ -467,7 +530,7 @@ footer .links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; font-weight:
       <article class="game" aria-labelledby="g-yi">
         <div class="game-head">
           <h3 id="g-yi">Super Mario World 2: Yoshi's Island</h3>
-          <div class="tags"><span class="pill-new">New in 1.2</span><span>Super Nintendo</span><span>USA (1.0 and Rev 1)</span></div>
+          <div class="tags"><span>Super Nintendo</span><span>USA (1.0 and Rev 1)</span></div>
         </div>
         <div class="game-body">
           <div>
@@ -488,6 +551,26 @@ footer .links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; font-weight:
           </div>
         </div>
       </article>
+      <article class="game" aria-labelledby="g-nfl">
+        <div class="game-head">
+          <h3 id="g-nfl">ESPN NFL 2K5</h3>
+          <div class="tags"><span class="pill-new">Beta</span><span>Xbox</span><span>USA</span><span>plays in RetroDX</span></div>
+        </div>
+        <div class="game-body">
+          <div>
+            <ul>
+              <li>NFL 2K5 plays in RetroDX, a separate app for Xbox games by RetroDS's maker: the game on the top screen, its play-call page on the bottom screen to tap, drawn from the game's original play art. RetroDS lists it and starts it there; RetroDS doesn't emulate the Xbox.</li>
+              <li>Choose your Xbox games folder in the setup or in Settings. The first time you start the game, RetroDS installs RetroDX, sets up its graphics driver and resolution, and launches it. Every later start goes straight into the game.</li>
+              <li>Nothing is bundled or downloaded until you start the game. Bring your own US disc image; RetroDX needs no BIOS or system files.</li>
+            </ul>
+            <p class="note">A beta, tested on the Retroid Pocket Duo only.</p>
+            <p class="rules"><a href="https://github.com/iosue-iulianus/retrodx">RetroDX on GitHub</a></p>
+          </div>
+          <div class="shots">
+            <figure><div class="screen"><img src="media/nfl2k5-retrodx.webp" loading="lazy" width="1280" height="1376" alt="NFL 2K5 in RetroDX: gameplay on the top screen, the play-call screen on the bottom screen"></div></figure>
+          </div>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -501,7 +584,7 @@ footer .links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; font-weight:
         <p>Optional SteamGridDB art: turn it on in Settings > App Appearance with your own free API key, and the launcher's top screen shows each game's hero art and logo.</p>
       </div>
       <div class="shots">
-        <figure><div class="screen"><img src="media/game-list.webp" loading="lazy" width="1920" height="2064" alt="RetroDS's game list in the grid view: A Link to the Past's SteamGridDB art and logo on the top screen with the Play, Quit and Art hints; the games as art tiles below, the dock with Help and Settings"></div></figure>
+        <figure><div class="screen tall"><img src="media/game-list.webp" loading="lazy" width="1280" height="1440" alt="RetroDS's game list in the grid view: A Link to the Past's SteamGridDB art and logo on the top screen with the Play, Quit and Art hints; the games as art tiles below, Final Fantasy VI and NFL 2K5 among them, the dock with Help and Settings"></div></figure>
         <figure><div class="screen"><img src="media/pause-menu.webp" loading="lazy" width="1920" height="2064" alt="RetroDS's menu on the game screen: the save slot's picture with Save, Load and Undo load, then Resume, Restart game, Cheats, Take screenshot, Save clip, Achievements, Close game and Close RetroDS; Yoshi's Island paused on the other screen"></div></figure>
       </div>
     </div>
@@ -514,7 +597,7 @@ footer .links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; font-weight:
         <h2 id="get-h" class="bar">Getting set up</h2>
       </div>
       <ol class="steps">
-        <li><b>Install the APK</b><p>Grab <code>retrods-v1.2.0-android.apk</code> from the latest GitHub release and install it on your handheld. Grant All files access so saves live in shared storage.</p></li>
+        <li><b>Install the APK</b><p>Grab <code>retrods-v2.0.0-android.apk</code> from the latest GitHub release and install it on your handheld. Grant All files access so saves live in shared storage.</p></li>
         <li><b>Copy over your games</b><p>Drop your games into <code>ROMs/snes</code> and <code>ROMs/psx</code>. PlayStation games also need your own BIOS in <code>RetroDS/bios</code>.</p></li>
         <li><b>Launch and play</b><p>RetroDS checks for updates each time the game list opens and can install them in-app without touching your games, saves, or save states.</p></li>
       </ol>
@@ -522,7 +605,7 @@ footer .links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; font-weight:
 <pre class="tree" aria-label="Folder layout on the handheld"><span class="c">/storage/emulated/0/</span>
 ├── <span class="r">ROMs/</span>
 │   ├── snes/     <span class="c">Super Nintendo games (+ .srm saves)</span>
-│   └── psx/      <span class="c">.cue + .bin discs (+ memory cards)</span>
+│   └── psx/      <span class="c">.cue + .bin, .chd, .pbp (+ memory cards)</span>
 └── <span class="r">RetroDS/</span>
     ├── bios/     <span class="c">scph5501.bin, never included</span>
     ├── states/   <span class="c">save states, per-game settings</span>
@@ -533,7 +616,7 @@ footer .links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; font-weight:
             <thead><tr><th>System</th><th>Emulator</th><th>Games</th><th>BIOS</th></tr></thead>
             <tbody>
               <tr><td>Super Nintendo</td><td>bsnes</td><td><code>.sfc .smc .swc .fig .zip</code></td><td>not needed</td></tr>
-              <tr><td>PlayStation</td><td>SwanStation</td><td><code>.cue</code> + <code>.bin</code></td><td>your own, <code>scph5501.bin</code> for US games</td></tr>
+              <tr><td>PlayStation</td><td>SwanStation</td><td><code>.cue</code> + <code>.bin</code>, <code>.chd</code>, <code>.pbp</code></td><td>your own, <code>scph5501.bin</code> for US games</td></tr>
             </tbody>
           </table>
         </div>
@@ -550,7 +633,7 @@ footer .links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; font-weight:
       <div class="how">
         <div><b>Built on libretro cores</b><p>RetroDS runs lightly patched bsnes and SwanStation cores so it can read live RAM and VRAM. After every frame, it renders the second screen from the game's own tiles and data.</p></div>
         <div><b>No bundled game assets</b><p>RetroDS doesn't ship any copyrighted art. Everything drawn on the second screen comes from your own copy of the game.</p></div>
-        <div><b>Minimal, documented memory writes</b><p>When a tap changes game state, like equipping an item, RetroDS writes the exact same values the game's own menu would, gated to the addresses listed on its rules page. Symphony of the Night, Super Mario World and Yoshi's Island are read-only.</p></div>
+        <div><b>Minimal, documented memory writes</b><p>When a tap changes game state, like equipping an item, RetroDS writes the exact same values the game's own menu would, gated to the addresses listed on its rules page. Symphony of the Night, Super Mario World and Yoshi's Island are read-only; in Final Fantasy VI a tap writes only the battle menu's cursor, then presses A.</p></div>
         <div><b>Verified against the original</b><p>Each second screen is spec'd out in its rules page before any code is written, then checked pixel-for-pixel against the game's real screens.</p></div>
       </div>
     </div>
@@ -568,14 +651,34 @@ footer .links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; font-weight:
         <a href="https://github.com/iosue-iulianus/retro-ds/blob/retrods/README.md#credits">Credits</a>
         <a href="https://discord.gg/nRtEGnj6js">Discord</a>
         <a href="https://www.instagram.com/r.etrods" rel="me">Instagram @r.etrods</a>
+        <a href="press/">Press kit</a>
         <a href="mailto:info@retrods.com">info@retrods.com</a>
       </div>
       <p>RetroDS grew from <a href="https://github.com/kyannon/gba-ds">GBA DS</a> by kyannon, and runs bsnes and SwanStation through libretro. GPLv3.</p>
-      <p>An independent fan project, not affiliated with, endorsed by or sponsored by Nintendo, Sony Interactive Entertainment, Konami, Retroid or the GBA DS project. All trademarks belong to their owners. RetroDS includes no games, BIOS files or game graphics; the pictures on this page are of RetroDS running the owner's own copies.</p>
+      <p>An independent fan project, not affiliated with, endorsed by, or sponsored by Nintendo, Sony Interactive Entertainment, Microsoft, Konami, Square Enix, 2K, Retroid, AYN, or the GBA DS project. All trademarks belong to their owners. RetroDS includes no games, BIOS files, or game graphics; the pictures on this page are of RetroDS running the owner's own copies.</p>
     </div>
   </div>
 </footer>
 
+<script>
+  // The 2.0 reel: the 16:9 cut on wide screens, the 4:5 cut on phones. Swapped only while it isn't playing.
+  (function () {
+    var v = document.getElementById('reel20');
+    if (!v) return;
+    var wide = window.matchMedia('(min-width: 760px) and (min-aspect-ratio: 1/1)');
+    function pick() {
+      if (!v.paused) return;
+      var cut = wide.matches ? '16x9' : '4x5';
+      var src = 'media/press/retrods-2.0-reel-' + cut + '.mp4';
+      if (v.getAttribute('src') === src) return;
+      v.setAttribute('poster', 'media/press/retrods-2.0-reel-' + cut + '-poster.webp');
+      v.setAttribute('src', src);
+      v.className = wide.matches ? 'r169' : 'r45';
+    }
+    pick();
+    if (wide.addEventListener) wide.addEventListener('change', pick);
+  })();
+</script>
 <script>
   // Respect reduced motion: hold the hero on its poster instead of looping.
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
