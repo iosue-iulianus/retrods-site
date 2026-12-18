@@ -1,0 +1,618 @@
+<title>RetroDS 2.0 press kit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,800&family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: the page reads like the handheld itself. Pictures sit in rounded,
+   ringed "screens" lifted from the logo's two stacked DS boxes; headings carry
+   the logo's slanted red underline. One committed look: the app's OLED black. */
+:root {
+  --bg: #000;
+  --surface: #0e0e10;     /* the app's slightly grey header */
+  --line: #232327;
+  --fg: #f3f3f1;
+  --muted: #a1a1a8;
+  --red: #e00d1d;         /* the logo's red, exactly */
+  --red-hi: #ff2b3b;      /* brighter red for rings and edges */
+  --gold: #f2c14e;        /* the app's highlight gold: focus only */
+  --ring: #f3f3f1;
+
+  --display: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --body: "Barlow", "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --step-0: 1.0625rem;
+  --step-1: 1.25rem;
+  --step-2: clamp(1.6rem, 1.2rem + 1.6vw, 2.25rem);
+  --step-3: clamp(2.4rem, 1.4rem + 4vw, 4.6rem);
+  --wrap: 72rem;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 4.5rem); } /* jump links land below the sticky header */
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  background: var(--bg); color: var(--fg);
+  font: 400 var(--step-0)/1.6 var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--fg); text-decoration-color: var(--red); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+a:hover { color: var(--red-hi); }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
+img { display: block; max-width: 100%; height: auto; }
+
+.wrap {
+  max-width: var(--wrap); margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.eyebrow {
+  font: 600 0.8rem/1.2 var(--body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted);
+}
+h1, h2, h3 { font-family: var(--display); font-style: italic; font-weight: 800; line-height: 0.95; text-wrap: balance; margin: 0; letter-spacing: 0.005em; }
+h2 { font-size: var(--step-3); text-transform: uppercase; }
+h3 { font-size: var(--step-2); text-transform: uppercase; }
+/* the logo's underline bar, slanted with the type */
+.bar { position: relative; padding-bottom: 0.45em; }
+.bar::after {
+  content: ""; position: absolute; left: 0; bottom: 0; height: 0.16em; width: min(100%, 4.2em);
+  background: var(--red); transform: skewX(-12deg); transform-origin: left;
+}
+p { margin: 0; max-width: 62ch; }
+
+/* ---------- top bar ---------- */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.top {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.top .wrap { display: flex; align-items: center; gap: 1.5rem; padding-block: 0.7rem; }
+.top .logo img { height: 34px; width: auto; }
+.top nav { display: flex; gap: 1.25rem; margin-left: auto; font-weight: 600; font-size: 0.95rem; }
+.top nav a { text-decoration: none; color: var(--muted); }
+.top nav a:hover { color: var(--fg); }
+@media (max-width: 640px) { .top nav .hide-sm { display: none; } }
+
+/* ---------- buttons ---------- */
+.btns { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+.btn {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  font: 700 1rem/1 var(--body); text-decoration: none;
+  padding: 0.95rem 1.3rem; border-radius: 12px; border: 2px solid var(--line); color: var(--fg);
+}
+.btn:hover { border-color: var(--fg); color: var(--fg); }
+.btn.primary { background: var(--red); border-color: var(--red); color: #fff; }
+.btn.primary:hover { background: var(--red-hi); border-color: var(--red-hi); }
+.btn small { font: 500 0.78rem/1 var(--mono); opacity: 0.85; }
+.btn svg { width: 1.1em; height: 1.1em; flex: none; }
+
+/* ---------- screens (pictures framed like the logo's DS boxes) ---------- */
+.screen {
+  margin: 0; border: 3px solid var(--ring); border-radius: 18px; overflow: hidden; background: #000;
+  aspect-ratio: 1920 / 2064; max-width: 100%;
+}
+.screen img { width: 100%; height: 100%; object-fit: cover; }
+figure { margin: 0; }
+figcaption { font-size: 0.9rem; color: var(--muted); margin-top: 0.7rem; max-width: 44ch; }
+
+/* ---------- hero ---------- */
+.hero .wrap {
+  display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center; padding-block: clamp(2.5rem, 6vw, 5.5rem) clamp(3rem, 6vw, 5rem);
+}
+.hero-copy { display: grid; gap: 1.5rem; min-width: 0; }
+.hero h1 { font-size: var(--step-3); text-transform: uppercase; }
+.hero h1 em { font-style: inherit; color: var(--red); }
+.hero .lede { font-size: var(--step-1); color: var(--fg); max-width: 40ch; }
+.hero .not { font-weight: 600; color: var(--muted); }
+.hero .screen.sword { aspect-ratio: 600 / 646; }
+.release {
+  display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; justify-self: start;
+  padding: 0.45rem 0.9rem 0.45rem 0.45rem; border: 1px solid var(--line); border-radius: 999px;
+  background: color-mix(in srgb, var(--bg) 70%, transparent);
+  font: 600 0.95rem/1.3 var(--body); color: var(--fg); text-decoration: none;
+}
+.release:hover { border-color: var(--fg); color: var(--fg); }
+.release .arrow { color: var(--red-hi); }
+@media (max-width: 640px) { .release { border-radius: 16px; } .release .arrow { display: none; } }
+.pill-new { font: 600 0.72rem/1 var(--body); letter-spacing: 0.12em; text-transform: uppercase; color: #fff; background: var(--red); padding: 0.45rem 0.7rem; border-radius: 999px; white-space: nowrap; }
+.meta { display: grid; gap: 0.35rem; font: 500 0.82rem/1.4 var(--mono); color: var(--muted); }
+@media (max-width: 820px) {
+  .hero .wrap { grid-template-columns: minmax(0, 1fr); }
+  .hero .hero-art { max-width: 26rem; }
+}
+
+/* ---------- systems strip ---------- */
+.strip { border-block: 1px solid var(--line); background: var(--surface); }
+.strip .wrap { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; padding-block: 1.4rem; }
+.strip div { display: grid; gap: 0.2rem; min-width: 0; }
+.strip b { font: 700 1.05rem/1.2 var(--body); }
+.strip span { font: 400 0.85rem/1.35 var(--mono); color: var(--muted); }
+@media (max-width: 760px) { .strip .wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.3rem; } }
+
+/* ---------- sections ---------- */
+section { padding-block: clamp(4rem, 8vw, 7rem); }
+.head { display: grid; gap: 1.2rem; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+.head p { color: var(--muted); font-size: var(--step-1); }
+
+.why-lead {
+  display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: 2rem clamp(2rem, 5vw, 4rem);
+  align-items: start; margin-top: clamp(3rem, 6vw, 4.5rem);
+  padding: clamp(1.5rem, 4vw, 2.75rem); border: 3px solid var(--ring); border-radius: 22px;
+}
+.why-lead .copy { display: grid; gap: 1rem; min-width: 0; }
+.why-lead h3 { font-size: var(--step-2); }
+.why-lead p { color: var(--muted); }
+.why-lead p b { color: var(--fg); font-weight: 600; }
+.route { margin: 0; padding: 0; list-style: none; display: grid; gap: 1rem; min-width: 0; }
+.route li { display: grid; gap: 0.7rem; padding: 1.1rem 1.2rem; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; min-width: 0; }
+.route .sys-name { font: 600 0.75rem/1.2 var(--body); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.route .file { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.75rem; font: 500 0.9rem/1.4 var(--mono); }
+.route .file span { color: var(--muted); font-weight: 400; }
+.moves { display: grid; gap: 0.9rem; min-width: 0; }
+.phase { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; font: 600 0.95rem/1.3 var(--body); }
+.phase-tag { font: 600 0.72rem/1 var(--body); letter-spacing: 0.12em; text-transform: uppercase; padding: 0.45rem 0.7rem; border-radius: 999px; border: 1px solid var(--fg); color: var(--fg); }
+.phase-tag.soon { background: var(--red); border-color: var(--red); color: #fff; }
+.phase:not(:first-child) { margin-top: 0.6rem; }
+.sync { display: grid; gap: 0.9rem; padding: 1.1rem 1.2rem; border: 2px dashed var(--line); border-radius: 14px; min-width: 0; }
+.sync ol { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 0.6rem; }
+.sync li { counter-increment: s; display: grid; grid-template-columns: 1.6rem minmax(0, 1fr); gap: 0.6rem; color: var(--muted); font-size: 0.95rem; }
+.sync li::before { content: counter(s); font: 800 italic 1.3rem/1.1 var(--display); color: var(--red-hi); }
+.sync .devices { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.sync .devices i { font: 600 0.85rem/1 var(--body); font-style: normal; padding: 0.5rem 0.7rem; border-radius: 999px; border: 1px solid var(--line); }
+.route .to { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.route .to::before { content: "→"; color: var(--red-hi); font-weight: 700; margin-right: 0.1rem; }
+.route .to b, .route .to i { font: 600 0.85rem/1 var(--body); font-style: normal; padding: 0.5rem 0.7rem; border-radius: 999px; border: 1px solid var(--line); }
+.route .to b { background: var(--red); border-color: var(--red); color: #fff; }
+.route .to b span { font-weight: 500; opacity: 0.85; }
+@media (max-width: 860px) { .why-lead { grid-template-columns: minmax(0, 1fr); } }
+.why { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 3.5rem; }
+.why div { display: grid; gap: 0.55rem; align-content: start; min-width: 0; padding-top: 1.1rem; border-top: 2px solid var(--line); }
+.why h3 { font-size: 1.7rem; }
+.why p { color: var(--muted); }
+@media (max-width: 700px) { .why { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- games ---------- */
+.game { display: grid; gap: 2rem; padding-block: clamp(2.5rem, 5vw, 4rem); border-top: 1px solid var(--line); }
+.game:first-of-type { border-top: 0; padding-top: 0; }
+.game-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 0.75rem 2rem; }
+.game-head .tags { font: 500 0.82rem/1.4 var(--mono); color: var(--muted); display: flex; gap: 1rem; flex-wrap: wrap; }
+.game-body { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; }
+.game-body ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.9rem; }
+.game-body li { padding-left: 1.4rem; position: relative; max-width: 52ch; }
+.game-body li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 0.6rem; height: 0.22rem; background: var(--red); transform: skewX(-12deg); }
+.game-body .note { color: var(--muted); font-size: 0.95rem; margin-top: 1.2rem; }
+.game-body .rules { margin-top: 1.2rem; font-weight: 600; }
+.shots { display: grid; grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); gap: 1rem; }
+@media (max-width: 860px) { .game-body { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 520px) { .shots { grid-template-columns: repeat(2, minmax(0, 1fr)); } .shots figure:nth-child(3) { display: none; } }
+
+.other { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem 3.5rem; align-items: center; }
+.other .copy { display: grid; gap: 1.1rem; min-width: 0; }
+.other .copy p { color: var(--muted); }
+.other .shots { --n: 2; }
+@media (max-width: 760px) { .other { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- get started ---------- */
+.surface { background: var(--surface); border-block: 1px solid var(--line); }
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; counter-reset: step; margin: 0; padding: 0; list-style: none; }
+.steps li { display: grid; gap: 0.6rem; align-content: start; min-width: 0; counter-increment: step; }
+.steps li::before {
+  content: counter(step); font: 800 italic 3.2rem/1 var(--display); color: var(--red);
+}
+.steps b { font-size: 1.15rem; }
+.steps p { color: var(--muted); }
+@media (max-width: 820px) { .steps { grid-template-columns: minmax(0, 1fr); } }
+.tree-wrap { margin-top: 3rem; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; align-items: start; }
+.tree {
+  margin: 0; overflow-x: auto; background: var(--bg); border: 1px solid var(--line); border-radius: 14px;
+  padding: 1.2rem 1.3rem; font: 400 0.86rem/1.6 var(--mono); color: var(--fg);
+}
+.tree .c { color: var(--muted); }
+.tree .r { color: var(--red-hi); }
+.sys { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.sys th, .sys td { text-align: left; padding: 0.7rem 0.6rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+.sys th { font: 600 0.75rem/1.2 var(--body); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.sys code { font: 400 0.84rem/1.4 var(--mono); }
+.table-scroll { overflow-x: auto; }
+.tree-wrap > * { min-width: 0; }
+code { font-family: var(--mono); font-size: 0.88em; }
+@media (max-width: 820px) { .tree-wrap { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- how ---------- */
+.how { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 3.5rem; }
+.how div { display: grid; gap: 0.5rem; align-content: start; min-width: 0; }
+.how b { font-size: 1.15rem; }
+.how p { color: var(--muted); }
+@media (max-width: 700px) { .how { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- footer ---------- */
+footer { border-top: 1px solid var(--line); }
+footer .wrap { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2rem 3rem; padding-block: 3rem 4rem; }
+footer img { height: 46px; width: auto; }
+footer .cols { display: grid; gap: 1rem; color: var(--muted); font-size: 0.92rem; }
+footer .links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; font-weight: 600; font-size: 1rem; }
+@media (max-width: 640px) { footer .wrap { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- hero background video (bleeds in under the copy) ---------- */
+.hero { position: relative; isolation: isolate; overflow: hidden; }
+.hero-bg {
+  position: absolute; top: 0; bottom: 0; right: 0; z-index: -1;
+  width: min(66%, 1150px);
+  /* fade into the page above and below */
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 12%, #000 84%, transparent 100%);
+          mask-image: linear-gradient(180deg, transparent 0, #000 12%, #000 84%, transparent 100%);
+}
+.hero-bg video {
+  display: block; width: 100%; height: 100%;
+  object-fit: cover; object-position: 6% 48%;
+  /* fade in from the left, under the text */
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 42%);
+          mask-image: linear-gradient(90deg, transparent 0, #000 42%);
+}
+.hero h1, .hero .lede { text-shadow: 0 2px 24px rgba(0, 0, 0, 0.6); }
+@media (max-width: 820px) {
+  .hero .wrap { padding-top: 0; }
+  .hero-bg {
+    position: relative; z-index: 0; width: 100%; height: auto; aspect-ratio: 4 / 3;
+    margin-bottom: -3%;
+    -webkit-mask-image: linear-gradient(180deg, #000 0, #000 70%, transparent 100%);
+            mask-image: linear-gradient(180deg, #000 0, #000 70%, transparent 100%);
+  }
+  .hero-bg video { -webkit-mask-image: none; mask-image: none; }
+  .hero .wrap { position: relative; z-index: 1; }
+  }
+</style>
+<style>
+/* ---------- the press page (press/page.html): phone first, on the site's tokens ---------- */
+main.press section { padding-block: clamp(2.75rem, 7vw, 5.5rem); }
+.press .intro { padding-block: clamp(2rem, 6vw, 4rem) clamp(1.5rem, 4vw, 2.5rem); display: grid; gap: 1rem; }
+.press .intro h1 { font-size: var(--step-3); text-transform: uppercase; }
+.press .intro p { color: var(--muted); font-size: var(--step-1); }
+.press .intro .contact a { font-weight: 600; }
+.press .prose { display: grid; gap: 1.1rem; max-width: 46rem; }
+.press .prose p { color: var(--muted); }
+.press .prose p strong { color: var(--fg); }
+.press .head { margin-bottom: clamp(1.5rem, 4vw, 2.5rem); }
+.press h2 { font-size: var(--step-2); }
+.dash { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.8rem; color: var(--muted); }
+.dash li { padding-left: 1.4rem; position: relative; }
+.dash li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 0.6rem; height: 0.22rem; background: var(--red); transform: skewX(-12deg); }
+ol.dash { counter-reset: n; }
+ol.dash li { counter-increment: n; padding-left: 1.8rem; }
+ol.dash li::before { content: counter(n); background: none; transform: none; width: auto; height: auto; top: 0; font: 800 italic 1.2rem/1.4 var(--display); color: var(--red); }
+.dash strong { color: var(--fg); }
+.facts { width: 100%; border-collapse: collapse; font-size: 0.98rem; }
+.facts th, .facts td { text-align: left; vertical-align: top; padding: 0.75rem 0.6rem; border-bottom: 1px solid var(--line); }
+.facts th { font: 600 0.75rem/1.4 var(--body); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); white-space: nowrap; width: 1%; padding-left: 0; }
+.facts td { color: var(--fg); }
+@media (max-width: 520px) { .facts tr { display: grid; padding-block: 0.6rem; border-bottom: 1px solid var(--line); } .facts th, .facts td { border: 0; padding: 0.15rem 0; width: auto; } }
+.reel { display: grid; gap: 1rem; }
+.reel video { display: block; width: 100%; height: auto; border: 3px solid var(--ring); border-radius: 18px; background: #000; }
+.reel video.r45 { max-width: 34rem; margin-inline: auto; aspect-ratio: 1080 / 1350; }
+.reel video.r169 { aspect-ratio: 16 / 9; }
+.downloads { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.downloads .btn small { font: 500 0.78rem/1 var(--mono); opacity: 0.85; }
+.note { font-size: 0.92rem; color: var(--muted); }
+.shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem 0.9rem; }
+@media (min-width: 760px) { .shots { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.6rem 1.2rem; } }
+@media (min-width: 1100px) { .shots { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.shot { display: grid; gap: 0.5rem; align-content: start; min-width: 0; }
+.shot .screen { display: block; aspect-ratio: auto; border-radius: 14px; }
+.shot .screen img { width: 100%; height: auto; }
+.shot figcaption { margin: 0; font-size: 0.88rem; color: var(--fg); max-width: none; }
+.shot .dl { font: 500 0.75rem/1.3 var(--mono); color: var(--muted); text-decoration-color: var(--line); }
+.older { display: grid; gap: 2rem; }
+@media (min-width: 900px) { .older { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.older figure { display: grid; gap: 0.7rem; min-width: 0; }
+.older video { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; border: 3px solid var(--ring); border-radius: 18px; background: #000; }
+.older figcaption { margin: 0; max-width: none; color: var(--fg); font-size: 0.98rem; }
+.older figcaption span { display: block; color: var(--muted); font-size: 0.9rem; }
+.faq { display: grid; gap: 1.4rem; max-width: 46rem; }
+.press .intro .downloads { margin-top: 0.4rem; }
+.about { display: grid; gap: clamp(2.5rem, 6vw, 3.5rem); }
+.about-facts { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: clamp(1.2rem, 3vw, 1.8rem); }
+@media (min-width: 960px) {
+  .about { grid-template-columns: minmax(0, 46rem) minmax(19rem, 1fr); gap: 3rem 4rem; align-items: start; }
+  .about-facts .facts tr { display: grid; padding-block: 0.6rem; border-bottom: 1px solid var(--line); }
+  .about-facts .facts th, .about-facts .facts td { border: 0; padding: 0.15rem 0; width: auto; }
+}
+.press .prose h3.sub { font-size: 1.55rem; margin-top: 1rem; }
+.press .prose h3.sub span.from { display: block; margin-top: 0.5rem; font: 500 0.92rem/1.4 var(--body); text-transform: none; letter-spacing: 0; color: var(--muted); }
+.press .prose h3.more { margin-top: 1.8rem; padding-top: 1.8rem; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 0.8rem; }
+.press .prose h3.more .pill-new { font-style: normal; }
+.shots-head .downloads { margin-top: 1.2rem; }
+.shots-head .btn { flex-wrap: wrap; row-gap: 0.45rem; }
+.shots-head .btn small { white-space: nowrap; }
+.shot-group + .shot-group { margin-top: clamp(2.5rem, 6vw, 3.5rem); }
+.shot-group h3 { font-size: 1.35rem; margin-bottom: 1.2rem; }
+.brand { display: grid; gap: 1.6rem 1.2rem; }
+@media (min-width: 760px) { .brand { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.mark { display: grid; gap: 0.5rem; align-content: start; min-width: 0; margin: 0; }
+.mark .tile { display: grid; place-items: center; aspect-ratio: 16 / 9; border: 1px solid var(--line); border-radius: 14px; padding: 1.5rem; }
+.mark.on-dark .tile { background: #000; }
+.mark.on-light .tile { background: #fff; }
+.mark.icon .tile { background: var(--bg); }
+.mark .tile img { width: 78%; height: auto; }
+.mark.icon .tile img { width: 38%; height: auto; border-radius: 22%; }
+.mark figcaption { margin: 0; font-size: 0.88rem; color: var(--fg); max-width: none; }
+.mark .dl { font: 500 0.75rem/1.3 var(--mono); color: var(--muted); text-decoration-color: var(--line); }
+.faq p { color: var(--muted); }
+.faq p strong { display: block; color: var(--fg); margin-bottom: 0.2rem; }
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="RetroDS home"><img src="../media/retrods-logo-dark.png" alt="RetroDS" width="85" height="34"></a>
+    <nav aria-label="Sections">
+      <a href="#reel">Reel</a>
+      <a href="#screenshots">Screenshots</a>
+      <a href="#install">Install</a>
+      <a class="hide-sm" href="#facts">Facts</a>
+      <a class="hide-sm" href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top" class="press">
+  <div class="wrap intro">
+    <span class="eyebrow">Press kit</span>
+    <h1 class="bar">RetroDS 2.0</h1>
+    <p>Free, open-source Android app that gives SNES and PlayStation games live, touch-friendly second screens on dual-screen handhelds.</p>
+    <p class="contact">Feel free to use any screenshots or video below in coverage. Contact: <a href="mailto:info@retrods.com">info@retrods.com</a></p>
+    <div class="downloads"><a class="btn primary" href="#install">Install the beta</a></div>
+  </div>
+
+  <section id="reel" aria-labelledby="reel-h" class="surface">
+    <div class="wrap reel">
+      <div class="head"><span class="eyebrow">Video</span><h2 id="reel-h" class="bar">Launch reel</h2></div>
+      <video id="reel20" class="r45" controls playsinline preload="metadata" poster="../media/press/retrods-2.0-reel-4x5-poster.webp" src="../media/press/retrods-2.0-reel-4x5.mp4"></video>
+      <p class="note">Showing <span id="reel-which">the 4:5 cut (for phones)</span>. Both cuts are web copies at 1080p, 60 fps, with sound.</p>
+      <div class="downloads">
+        <a class="btn primary" href="../media/press/retrods-2.0-reel-4x5.mp4" download>4:5 for phones <small>1080×1350 · 17.8 MB</small></a>
+        <a class="btn" href="../media/press/retrods-2.0-reel-16x9.mp4" download>16:9 <small>1920×1080 · 18.9 MB</small></a>
+      </div>
+      <p class="note">Need clean, text-free B-roll? Email <a href="mailto:info@retrods.com">info@retrods.com</a>.</p>
+    </div>
+  </section>
+
+  <section id="about" aria-labelledby="what-h">
+    <div class="wrap about">
+      <div class="about-what">
+      <div class="head"><span class="eyebrow">About</span><h2 id="what-h" class="bar">What RetroDS is</h2></div>
+      <div class="prose">
+<p>RetroDS is a free, open-source Android app for playing Super Nintendo and PlayStation games on dual-screen handhelds. Your game runs unmodified on one screen while the second screen shows what's normally buried behind a pause button: maps, menus, and items. RetroDS reads the running game and draws those screens live using the original tiles, fonts, and windows, laid out for touch. No game art is included; players bring their own copies.</p>
+<p>Unlike ports, recompilations, or ROM hacks, RetroDS runs your actual cartridge or disc inside bsnes or SwanStation. Nothing is patched, and saves stay in the console's native format so you can move them straight back to a real cartridge, memory card, MiSTer, or PC.</p>
+<p>RetroDS started as a fork of GBA DS (which does something similar for Game Boy Advance), then took a different route. Instead of running a hidden second copy of the game to capture its pause screen, RetroDS reads the running game's memory and renders the second screen natively after every frame, or moves an existing screen straight over when a game already has a good one (like Symphony of the Night's menu or Final Fantasy VI's shops). That's why maps scroll smoothly under your finger and touch menus work without feeling bolted on.</p>
+<p>Six games currently have full second screens: <strong>Super Metroid</strong>, <strong>The Legend of Zelda: A Link to the Past</strong>, <strong>Castlevania: Symphony of the Night</strong>, <strong>Super Mario World</strong>, <strong>Super Mario World 2: Yoshi's Island</strong>, and (new in 2.0) <strong>Final Fantasy VI</strong>. Every other SNES and PS1 game plays on one screen with its logo on the other.</p>
+      </div>
+      </div>
+      <aside id="facts" class="about-facts" aria-labelledby="facts-h">
+      <div class="head"><span class="eyebrow">At a glance</span><h2 id="facts-h" class="bar">The facts</h2></div>
+<div class="table-scroll"><table class="facts"><tbody><tr><th scope="row">Version</th><td>2.0.0 (coming soon)</td></tr><tr><th scope="row">Price and license</th><td>Free; GPLv3, source on GitHub</td></tr><tr><th scope="row">Devices</th><td>Built and tested on the Retroid Pocket Duo. Also supports the AYN Thor and other dual-screen Android handhelds.</td></tr><tr><th scope="row">Systems</th><td>Super Nintendo (bsnes), PlayStation (SwanStation; player's own BIOS)</td></tr><tr><th scope="row">Languages</th><td>10 (English, German, Spanish, French, Italian, Japanese, Korean, Portuguese, Simplified Chinese, and Traditional Chinese)</td></tr><tr><th scope="row">Site</th><td><a href="https://retrods.com">retrods.com</a></td></tr><tr><th scope="row">Source and downloads</th><td><a href="https://github.com/iosue-iulianus/retro-ds">github.com/iosue-iulianus/retro-ds</a></td></tr><tr><th scope="row">Contact</th><td><a href="mailto:info@retrods.com">info@retrods.com</a></td></tr></tbody></table></div>
+      </aside>
+    </div>
+  </section>
+
+  <section aria-labelledby="new-h" class="surface">
+    <div class="wrap">
+      <div class="head"><span class="eyebrow">2.0</span><h2 id="new-h" class="bar">What's new in 2.0</h2></div>
+      <div class="prose">
+<h3 class="sub">Final Fantasy VI <span class="from">(US release, Final Fantasy III, 1.0 and Rev 1)</span></h3>
+<p>In battle, the fight stays on one screen while the menu moves to the touch screen: commands, sub-menus, Blitz, SwdTech, and target selection, all drawn with the game's original windows, font, portraits, and hand cursor. Tapping moves the real cursor and presses A, so sound effects, targeting rules, and D-pad controls all behave normally. Outside battle, the second screen shows party status and hosts menus and shops.</p>
+<p>The title screen sky and opening march also span both screens. The original artwork is actually 760 lines tall even though the SNES only shows 224 at a time; RetroDS renders the rest. Every visible frame matches the original pixel-for-pixel (checked across 4,395 frames from power-on), and the battle screens are verified against the game's logic across 66 menu states, 79 staged battles, and every formation in the ROM.</p>
+<h3 class="sub">Everything else</h3>
+<ul class="dash"><li><strong>First-time setup:</strong> Step-by-step walkthrough for files, games, screens, art, achievements, clips, and updates. Every page is skippable.</li><li><strong>Look and Feel:</strong> Seven accent colors in light or dark mode with live previews. The glass styling from 1.2 now carries through Settings' two-pane layout, first-time setup, and the floating game list dock.</li><li><strong>Launch animation and haptics:</strong> A launch wipe in your chosen theme color, plus haptic feedback while navigating menus.</li><li><strong>RetroAchievements redesigned:</strong> Three banner styles, six positions, list or grid view, subsets, and unlock sounds.</li><li><strong>Settings &gt; Integrations:</strong> Cocoon FE, ES-DE, RetroAchievements, and SteamGridDB grouped in one spot. Logins and API keys are stored encrypted on Android.</li><li><strong>PlayStation <code>.chd</code> and <code>.pbp</code> support:</strong> Save states and memory cards carry over from <code>.cue</code>. Symphony of the Night drops from 583.3 MB (bin/cue) to 384.7 MB as a <code>.chd</code> (34% smaller).</li><li><strong>Performance (Retroid Pocket Duo):</strong> Both the game list and games hold 60 fps (even with art, video clips, and run-ahead enabled), with clean frame pacing at 120 Hz and no audio dropouts.</li><li><strong>One-tap update relaunch:</strong> Going forward, RetroDS reopens with one tap after installing an update.</li></ul>
+<h3 class="sub more">One more thing: ESPN NFL 2K5 <span class="pill-new">Beta</span></h3>
+<p>Original Xbox support runs through RetroDX, a separate companion app built on hakuX. Gameplay stays on the top screen while the bottom shows a touch play-call screen drawn from the game's original play art. Drop a US disc image of ESPN NFL 2K5 into your Xbox folder and RetroDS handles installing RetroDX, configuring the driver and resolution, and launching it. Nothing is bundled or downloaded until you launch the game. Currently tested on the Retroid Pocket Duo only.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="screenshots" aria-labelledby="shots-h">
+    <div class="wrap">
+      <div class="head shots-head"><span class="eyebrow">Both screens each</span><h2 id="shots-h" class="bar">Screenshots</h2>
+        <p class="note">Final Fantasy VI shots are taken straight from the automated test renderer and match what runs on device pixel-for-pixel. Click any image for full size.</p>
+        <div class="downloads"><a class="btn primary" href="../media/press/retrods-2.0-screenshots.zip" download>Download all screenshots (.zip) <small>13 PNGs · 10.7 MB</small></a></div></div>
+      <div class="shot-group">
+      <h3>Final Fantasy VI (new in 2.0)</h3>
+      <div class="shots">
+      <figure class="shot">
+        <a class="screen" href="../media/press/shots/01-ff6-title.png"><img src="../media/press/shots/thumbs/01-ff6-title.webp" loading="lazy" width="720" height="810" alt="Final Fantasy VI title screen spanning both displays."></a>
+        <figcaption>Final Fantasy VI title screen spanning both displays.</figcaption>
+        <a class="dl" href="../media/press/shots/01-ff6-title.png" download>Full size · PNG · 1920×2160 · 304 KB</a>
+      </figure>
+      <figure class="shot">
+        <a class="screen" href="../media/press/shots/02-ff6-march.png"><img src="../media/press/shots/thumbs/02-ff6-march.webp" loading="lazy" width="720" height="810" alt="The opening march: snowfield and Magitek armor tracks extending onto the second screen."></a>
+        <figcaption>The opening march: snowfield and Magitek armor tracks extending onto the second screen.</figcaption>
+        <a class="dl" href="../media/press/shots/02-ff6-march.png" download>Full size · PNG · 1920×2160 · 265 KB</a>
+      </figure>
+      <figure class="shot">
+        <a class="screen" href="../media/press/shots/03-ff6-battle.png"><img src="../media/press/shots/thumbs/03-ff6-battle.webp" loading="lazy" width="720" height="810" alt="A battle: fight above, command menu below."></a>
+        <figcaption>A battle: fight above, command menu below.</figcaption>
+        <a class="dl" href="../media/press/shots/03-ff6-battle.png" download>Full size · PNG · 1920×2160 · 456 KB</a>
+      </figure>
+      <figure class="shot">
+        <a class="screen" href="../media/press/shots/04-ff6-battle-magic.png"><img src="../media/press/shots/thumbs/04-ff6-battle-magic.webp" loading="lazy" width="720" height="810" alt="A battle: Cure selected, choosing its target."></a>
+        <figcaption>A battle: Cure selected, choosing its target.</figcaption>
+        <a class="dl" href="../media/press/shots/04-ff6-battle-magic.png" download>Full size · PNG · 1920×2160 · 462 KB</a>
+      </figure>
+      <figure class="shot">
+        <a class="screen" href="../media/press/shots/05-ff6-walking.png"><img src="../media/press/shots/thumbs/05-ff6-walking.webp" loading="lazy" width="720" height="810" alt="Walking: town above, party screen below."></a>
+        <figcaption>Walking: town above, party screen below.</figcaption>
+        <a class="dl" href="../media/press/shots/05-ff6-walking.png" download>Full size · PNG · 1920×2160 · 626 KB</a>
+      </figure>
+      </div>
+      </div>
+      <div class="shot-group">
+      <h3>The app and NFL 2K5 (beta)</h3>
+      <div class="shots">
+      <figure class="shot">
+        <a class="screen" href="../media/press/shots/06-setup-welcome.png"><img src="../media/press/shots/thumbs/06-setup-welcome.webp" loading="lazy" width="720" height="765" alt="First-time setup Welcome page."></a>
+        <figcaption>First-time setup Welcome page.</figcaption>
+        <a class="dl" href="../media/press/shots/06-setup-welcome.png" download>Full size · PNG · 1920×2040 · 200 KB</a>
+      </figure>
+      <figure class="shot">
+        <a class="screen" href="../media/press/shots/07-game-list.png"><img src="../media/press/shots/thumbs/07-game-list.webp" loading="lazy" width="720" height="810" alt="The game list: hero art and logo above, art tiles below."></a>
+        <figcaption>The game list: hero art and logo above, art tiles below.</figcaption>
+        <a class="dl" href="../media/press/shots/07-game-list.png" download>Full size · PNG · 1920×2160 · 3.0 MB</a>
+      </figure>
+      <figure class="shot">
+        <a class="screen" href="../media/press/shots/08-nfl-2k5-retrodx-beta.png"><img src="../media/press/shots/thumbs/08-nfl-2k5-retrodx-beta.webp" loading="lazy" width="720" height="774" alt="NFL 2K5 in RetroDX: gameplay above, play-call screen below (beta)."></a>
+        <figcaption>NFL 2K5 in RetroDX: gameplay above, play-call screen below (beta).</figcaption>
+        <a class="dl" href="../media/press/shots/08-nfl-2k5-retrodx-beta.png" download>Full size · PNG · 1280×1376 · 1.1 MB</a>
+      </figure>
+      </div>
+      </div>
+      <div class="shot-group">
+      <h3>Earlier supported games</h3>
+      <div class="shots">
+      <figure class="shot">
+        <a class="screen" href="../media/press/shots/09-super-metroid.png"><img src="../media/press/shots/thumbs/09-super-metroid.webp" loading="lazy" width="720" height="774" alt="Super Metroid: the area map above, the game below."></a>
+        <figcaption>Super Metroid: the area map above, the game below.</figcaption>
+        <a class="dl" href="../media/press/shots/09-super-metroid.png" download>Full size · PNG · 1920×2064 · 436 KB</a>
+      </figure>
+      <figure class="shot">
+        <a class="screen" href="../media/press/shots/10-a-link-to-the-past.png"><img src="../media/press/shots/thumbs/10-a-link-to-the-past.webp" loading="lazy" width="720" height="774" alt="A Link to the Past: the world map and items above, the game below."></a>
+        <figcaption>A Link to the Past: the world map and items above, the game below.</figcaption>
+        <a class="dl" href="../media/press/shots/10-a-link-to-the-past.png" download>Full size · PNG · 1920×2064 · 943 KB</a>
+      </figure>
+      <figure class="shot">
+        <a class="screen" href="../media/press/shots/11-symphony-of-the-night.png"><img src="../media/press/shots/thumbs/11-symphony-of-the-night.webp" loading="lazy" width="720" height="774" alt="Symphony of the Night: the castle map above, the game below."></a>
+        <figcaption>Symphony of the Night: the castle map above, the game below.</figcaption>
+        <a class="dl" href="../media/press/shots/11-symphony-of-the-night.png" download>Full size · PNG · 1280×1376 · 1.5 MB</a>
+      </figure>
+      <figure class="shot">
+        <a class="screen" href="../media/press/shots/12-super-mario-world.png"><img src="../media/press/shots/thumbs/12-super-mario-world.webp" loading="lazy" width="720" height="774" alt="Super Mario World: the level page above, the game below."></a>
+        <figcaption>Super Mario World: the level page above, the game below.</figcaption>
+        <a class="dl" href="../media/press/shots/12-super-mario-world.png" download>Full size · PNG · 1280×1376 · 608 KB</a>
+      </figure>
+      <figure class="shot">
+        <a class="screen" href="../media/press/shots/13-yoshis-island.png"><img src="../media/press/shots/thumbs/13-yoshis-island.webp" loading="lazy" width="720" height="774" alt="Super Mario World 2: Yoshi&#x27;s Island: the pause tally above, the game below."></a>
+        <figcaption>Super Mario World 2: Yoshi's Island: the pause tally above, the game below.</figcaption>
+        <a class="dl" href="../media/press/shots/13-yoshis-island.png" download>Full size · PNG · 1280×1376 · 981 KB</a>
+      </figure>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="logos" aria-labelledby="logos-h" class="surface">
+    <div class="wrap">
+      <div class="head"><span class="eyebrow">Brand</span><h2 id="logos-h" class="bar">Logos and app icon</h2></div>
+      <div class="brand">
+        <figure class="mark on-dark">
+          <a class="tile" href="../media/press/brand/retrods-logo-for-dark-backgrounds.png"><img src="../media/press/brand/retrods-logo-for-dark-backgrounds.png" loading="lazy" width="1826" height="734" alt="RetroDS logo, white outline, for dark backgrounds."></a>
+          <figcaption>Logo for dark backgrounds</figcaption>
+          <a class="dl" href="../media/press/brand/retrods-logo-for-dark-backgrounds.png" download>PNG · 1826×734 · transparent · 67 KB</a>
+        </figure>
+        <figure class="mark on-light">
+          <a class="tile" href="../media/press/brand/retrods-logo-for-light-backgrounds.png"><img src="../media/press/brand/retrods-logo-for-light-backgrounds.png" loading="lazy" width="1826" height="734" alt="RetroDS logo, black outline, for light backgrounds."></a>
+          <figcaption>Logo for light backgrounds</figcaption>
+          <a class="dl" href="../media/press/brand/retrods-logo-for-light-backgrounds.png" download>PNG · 1826×734 · transparent · 68 KB</a>
+        </figure>
+        <figure class="mark icon">
+          <a class="tile" href="../media/press/brand/retrods-app-icon-1024.png"><img src="../media/press/brand/retrods-app-icon-1024.png" loading="lazy" width="1024" height="1024" alt="RetroDS app icon."></a>
+          <figcaption>App icon</figcaption>
+          <a class="dl" href="../media/press/brand/retrods-app-icon-1024.png" download>PNG · 1024×1024 · 292 KB</a>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="older-h">
+    <div class="wrap">
+      <div class="head"><span class="eyebrow">Previous releases</span><h2 id="older-h" class="bar">Earlier reels</h2></div>
+      <div class="older">
+        <figure>
+          <video controls playsinline preload="none" poster="../media/press/retrods-1.2-reel-16x9-poster.webp" src="../media/press/retrods-1.2-reel-16x9.mp4"></video>
+          <figcaption>RetroDS 1.2: Super Mario World 2: Yoshi's Island<span>With A Link to the Past, Super Metroid, Symphony of the Night and Super Mario World. 16:9, 1080p.</span></figcaption>
+          <div class="downloads"><a class="btn" href="../media/press/retrods-1.2-reel-16x9.mp4" download>Download <small>10.7 MB</small></a></div>
+        </figure>
+        <figure>
+          <video controls playsinline preload="none" poster="../media/press/retrods-1.1-reel-16x9-poster.webp" src="../media/press/retrods-1.1-reel-16x9.mp4"></video>
+          <figcaption>RetroDS 1.1: Super Mario World<span>With A Link to the Past, Super Metroid and Symphony of the Night. 16:9, 1080p.</span></figcaption>
+          <div class="downloads"><a class="btn" href="../media/press/retrods-1.1-reel-16x9.mp4" download>Download <small>10.3 MB</small></a></div>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="install" aria-labelledby="install-h" class="surface">
+    <div class="wrap">
+      <div class="head"><span class="eyebrow">Try it</span><h2 id="install-h" class="bar">How to install</h2></div>
+      <div class="prose">
+<ol class="dash"><li>Download the APK from the <a href="https://github.com/iosue-iulianus/retro-ds/releases/tag/v2.0.0-beta.2"><code>v2.0.0-beta.2</code> release page</a> and open it on your handheld. Android will prompt you once to allow installs from your browser or file manager.</li><li>Launch RetroDS. First-time setup asks where your games live (SNES, PlayStation, and Xbox for the beta) and checks your PlayStation BIOS.</li><li>Pick a game. Future updates install in-app.</li></ol>
+<p>The current stable release is v1.2 (available on the <a href="/">main site</a>). If you're already on 1.2, the 2.0 beta installs right over it and keeps your saves and settings. The full v2.0 release will be out shortly.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="known-h">
+    <div class="wrap">
+      <div class="head"><span class="eyebrow">Good to know</span><h2 id="known-h" class="bar">Known issues</h2></div>
+      <div class="prose">
+<ul class="dash"><li>Final Fantasy VI's RetroAchievements require the Rev 1 cartridge; the RetroAchievements set doesn't support 1.0. Japanese Final Fantasy VI isn't supported yet.</li><li>NFL 2K5 through RetroDX is a beta, tested on the Retroid Pocket Duo only.</li><li>Encrypted <code>.pbp</code> files aren't supported; multi-disc <code>.pbp</code> files only play the first disc.</li><li>RetroAchievements run in softcore (casual) mode only.</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="faq-h" class="surface">
+    <div class="wrap">
+      <div class="head"><span class="eyebrow">Questions</span><h2 id="faq-h" class="bar">FAQ</h2></div>
+      <div class="faq">
+<p><strong>Is it a Nintendo DS emulator?</strong> No. It plays Super Nintendo and PlayStation games and gives them a live second screen.</p>
+<p><strong>Does it modify the games?</strong> No. Games run unpatched in bsnes or SwanStation. When touch performs an action, RetroDS either drives the game's own cursor and buttons or writes the exact same value the pause menu would.</p>
+<p><strong>Where does the second screen's art come from?</strong> Directly from the player's own copy of the game as it runs. RetroDS ships no game graphics.</p>
+<p><strong>Do I need a different app for each game?</strong> No: one app, one library. NFL 2K5 is the exception, running in RetroDX, which RetroDS installs and launches automatically.</p>
+<p><strong>How is it built?</strong> Built by a solo developer working with an AI coding assistant. Every second screen is checked against the game's own code and data, backed by 222 automated tests, and tested on a Retroid Pocket Duo before shipping.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="contact-h">
+    <div class="wrap">
+      <div class="head"><span class="eyebrow">Contact</span><h2 id="contact-h" class="bar">Get in touch</h2></div>
+      <p><a href="mailto:info@retrods.com"><strong>info@retrods.com</strong></a>. Happy to answer questions, send raw video clips, or help test on another device.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="../media/retrods-logo-dark.png" alt="RetroDS" width="114" height="46">
+    <div class="cols">
+      <div class="links">
+        <a href="/">retrods.com</a>
+        <a href="https://github.com/iosue-iulianus/retro-ds">Source</a>
+        <a href="https://discord.gg/nRtEGnj6js">Discord</a>
+        <a href="https://www.instagram.com/r.etrods" rel="me">Instagram @r.etrods</a>
+        <a href="mailto:info@retrods.com">info@retrods.com</a>
+      </div>
+      <p>An independent fan project, not affiliated with, endorsed by, or sponsored by Nintendo, Sony Interactive Entertainment, Microsoft, Konami, Square Enix, 2K, Retroid, AYN, or the GBA DS project. All trademarks belong to their owners. RetroDS includes no games, BIOS files, or game graphics; the pictures on this page are of RetroDS running the owner's own copies.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // The 2.0 reel: the 16:9 cut on wide screens, the 4:5 cut on phones. Swapped only while it isn't playing.
+  (function () {
+    var v = document.getElementById('reel20'), which = document.getElementById('reel-which');
+    var wide = window.matchMedia('(min-width: 760px) and (min-aspect-ratio: 1/1)');
+    function pick() {
+      if (!v.paused) return;
+      var cut = wide.matches ? '16x9' : '4x5';
+      var src = '../media/press/retrods-2.0-reel-' + cut + '.mp4';
+      if (v.getAttribute('src') === src) return;
+      v.setAttribute('poster', '../media/press/retrods-2.0-reel-' + cut + '-poster.webp');
+      v.setAttribute('src', src);
+      v.className = wide.matches ? 'r169' : 'r45';
+      which.textContent = wide.matches ? 'the 16:9 cut (for wide screens)' : 'the 4:5 cut (for phones)';
+    }
+    pick();
+    if (wide.addEventListener) wide.addEventListener('change', pick);
+  })();
+</script>
