@@ -241,8 +241,9 @@ code { font-family: var(--mono); font-size: 0.88em; }
 .news li { display: grid; gap: 0.45rem; align-content: start; min-width: 0; padding-top: 1rem; border-top: 2px solid var(--line); }
 .news b { font-size: 1.12rem; }
 .news p { color: var(--muted); }
-.news .more { border-top-color: var(--red); }
-.news .more b { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.6rem; }
+.news .more { grid-column: 1 / -1; border-top-color: var(--red); justify-items: center; text-align: center; }
+.news .more b { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.4rem 0.6rem; }
+.news .more p { max-width: 46ch; }
 @media (max-width: 900px) { .news { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .news { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; } }
 
@@ -352,9 +353,9 @@ footer .links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; font-weight:
         <li><b>Final Fantasy VI</b><p>Touch battle menus in the game's original windows, your party screen while you walk, and the title screen sky and opening march across both screens.</p></li>
         <li><b>Run-ahead</b><p>Less input delay: the game screen shows 1 or 2 frames sooner. On by default at 2 frames, and it steps itself down if a game can't keep full speed.</p></li>
         <li><b>RetroAchievements, redesigned</b><p>Three banner styles, six positions, list or grid view, subsets, and unlock sounds.</p></li>
-        <li><b>A refreshed app</b><p>First-time setup, Look and Feel with live previews, a launch animation in your theme color, and subtle menu haptics.</p></li>
+        <li><b>A refreshed app</b><p>First-time setup wizard, Look and Feel with live previews, a launch animation in your theme color, and subtle menu haptics.</p></li>
         <li><b>Discs and frontends</b><p>PlayStation <code>.chd</code> and <code>.pbp</code> discs, with save states and memory cards carried over from <code>.cue</code>. Launch games from Cocoon FE and ES-DE.</p></li>
-        <li><b>Smoother</b><p>A 60 fps game list with art on, no audio crackle when a game runs slightly under speed, and even frame pacing at 120 Hz.</p></li>
+        <li><b>Smoother</b><p>Both the game list and games hold 60 fps (even with art, video clips, and run-ahead enabled), with clean frame pacing at 120 Hz and no audio dropouts.</p></li>
         <li class="more"><b>One more thing: NFL 2K5 <span class="pill-new">Beta</span></b><p>It plays in RetroDX, a separate app RetroDS installs and sets up for you. Bring your own disc image. <a href="#g-nfl">More below</a>.</p></li>
       </ul>
     </div>
