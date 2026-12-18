@@ -335,7 +335,7 @@ ol.dash li::before { content: counter(n); background: none; transform: none; wid
 .about { display: grid; gap: clamp(2.5rem, 6vw, 3.5rem); }
 .about-facts { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: clamp(1.2rem, 3vw, 1.8rem); }
 @media (min-width: 960px) {
-  .about { grid-template-columns: minmax(0, 46rem) minmax(19rem, 1fr); gap: 3rem 4rem; align-items: start; }
+  .about { grid-template-columns: minmax(0, 1fr) clamp(19rem, 30vw, 26rem); gap: 3rem clamp(2.5rem, 4vw, 4rem); align-items: start; }
   .about-facts .facts tr { display: grid; padding-block: 0.6rem; border-bottom: 1px solid var(--line); }
   .about-facts .facts th, .about-facts .facts td { border: 0; padding: 0.15rem 0; width: auto; }
 }
@@ -412,7 +412,7 @@ ol.dash li::before { content: counter(n); background: none; transform: none; wid
       </div>
       <aside id="facts" class="about-facts" aria-labelledby="facts-h">
       <div class="head"><span class="eyebrow">At a glance</span><h2 id="facts-h" class="bar">The facts</h2></div>
-<div class="table-scroll"><table class="facts"><tbody><tr><th scope="row">Version</th><td>2.0.0 (coming soon)</td></tr><tr><th scope="row">Price and license</th><td>Free; GPLv3, source on GitHub</td></tr><tr><th scope="row">Devices</th><td>Built and tested on the Retroid Pocket Duo. Also supports the AYN Thor and other dual-screen Android handhelds.</td></tr><tr><th scope="row">Systems</th><td>Super Nintendo (bsnes), PlayStation (SwanStation; player's own BIOS)</td></tr><tr><th scope="row">Languages</th><td>10 (English, German, Spanish, French, Italian, Japanese, Korean, Portuguese, Simplified Chinese, and Traditional Chinese)</td></tr><tr><th scope="row">Site</th><td><a href="https://retrods.com">retrods.com</a></td></tr><tr><th scope="row">Source and downloads</th><td><a href="https://github.com/iosue-iulianus/retro-ds">github.com/iosue-iulianus/retro-ds</a></td></tr><tr><th scope="row">Contact</th><td><a href="mailto:info@retrods.com">info@retrods.com</a></td></tr></tbody></table></div>
+<div class="table-scroll"><table class="facts"><tbody><tr><th scope="row">Version</th><td>2.0.0 (beta available now; full release coming soon)</td></tr><tr><th scope="row">Price and license</th><td>Free; GPLv3, source on GitHub</td></tr><tr><th scope="row">Devices</th><td>Built and tested on the Retroid Pocket Duo. Also supports the AYN Thor and other dual-screen Android handhelds.</td></tr><tr><th scope="row">Systems</th><td>Super Nintendo (bsnes), PlayStation (SwanStation; player's own BIOS)</td></tr><tr><th scope="row">Languages</th><td>10 (English, German, Spanish, French, Italian, Japanese, Korean, Portuguese, Simplified Chinese, and Traditional Chinese)</td></tr><tr><th scope="row">Site</th><td><a href="https://retrods.com">retrods.com</a></td></tr><tr><th scope="row">Source and downloads</th><td><a href="https://github.com/iosue-iulianus/retro-ds">github.com/iosue-iulianus/retro-ds</a></td></tr><tr><th scope="row">Contact</th><td><a href="mailto:info@retrods.com">info@retrods.com</a></td></tr></tbody></table></div>
       </aside>
     </div>
   </section>
